@@ -4095,7 +4095,7 @@
     "beskrivning": [
       "Operaton ger kommunens verksamhetssystem en gemensam processmotor byggd på den öppna Operaton-motorn (en vidareutveckling av Camunda 7), inbäddad i en dept44-tjänst. Via API:et driftsätts BPMN-processer och DMN-beslutstabeller, processinstanser startas och följs, processvariabler ändras och väntande processteg återupptas genom meddelandekorrelering. DMN-beslut kan även utvärderas direkt mot inskickade variabler.",
       "Det som gör tjänsten särskilt användbar är katalogen av externa arbetsuppgifter (external task workers). Varje worker beskriver sig själv med ämne samt in- och utvariabler, och katalogen kan hämtas både som ren dokumentation och som bpmn-js-elementmallar som laddas in i en BPMN-modellerare. Processmodellerare kan därmed dra in färdiga byggstenar som skicka e-post, skicka sms eller skapa ärende utan att känna till de bakomliggande API:erna.",
-      "Med tjänsten följer workerpaket mot Messaging (e-post och sms), SupportManagement (skapa ärende), CareManagement (ärendehantering med beslut och normberäkning för ekonomiskt bistånd, bland annat mot Lifecare) och FinancialAid (hämta beslutsunderlag och utvärdera inkomster mot regelverk). Motorns administrationsgränssnitt (webapps) ingår som valbar modul."
+      "Med tjänsten följer workerpaket mot Messaging (e-post och sms), SupportManagement (skapa ärende) och CareManagement (skapa och uppdatera ärenden, registrera beslut, skapa aktualisering i Lifecare, kontrollera betalstatus och skicka notiser till handläggaren). För ekonomiskt bistånd finns dessutom ett samlat steg som hämtar hushållets inkomstuppgifter via FinancialAid, bedömer dem mot regelverket och lämnar underlaget till normberäkningen. Motorns administrationsgränssnitt (webapps) ingår som valbar modul."
     ],
     "malgrupp": "Kommunens applikationer, verksamhetssystem och processmodellerare",
     "funktioner": [
@@ -4121,7 +4121,7 @@
       },
       {
         "titel": "Färdiga processbyggstenar",
-        "text": "Workers för e-post, sms, ärendeskapande, ärendeuppdatering, beslut, normberäkning och regelverksutvärdering ingår som moduler."
+        "text": "Workers för e-post, sms, ärendeskapande, ärendeuppdatering, beslut, aktualisering, betalstatus, notiser till handläggare och inkomstberedning för ekonomiskt bistånd ingår som moduler."
       }
     ],
     "beroenden": [
@@ -4138,27 +4138,28 @@
       {
         "name": "CareManagement",
         "version": "1.0",
-        "usage": "Workers som skapar och uppdaterar ärenden, registrerar beslut, hanterar normberäkning, hämtar Lifecare-komplement och kontrollerar betalstatus."
+        "usage": "Workers som skapar och uppdaterar ärenden, registrerar beslut, skapar aktualisering i Lifecare, kontrollerar betalstatus och skickar notiser till handläggaren; inkomstberedningen hämtar hushållets personnummer och lämnar underlaget till normberäkningen."
       },
       {
         "name": "FinancialAid",
         "version": "1.0",
-        "usage": "Workers som hämtar beslutsunderlag för ekonomiskt bistånd och utvärderar inkomster mot regelverk."
+        "usage": "Inkomstberedningen för ekonomiskt bistånd (prepare-income-basis) hämtar beslutsunderlag från SSBTEK för sökande, medsökande och barn i hushållet."
       }
     ],
     "integrationer": [
-      "Operaton BPMN-motor (inbäddad, operaton-bpm-spring-boot-starter 2.1.3) med valbara webapps för administration"
+      "Operaton BPMN-motor (inbäddad, operaton-bpm-spring-boot-starter-rest 2.2.2) med valbara webapps för administration"
     ],
     "databas": "MariaDB; Operaton-motorn hanterar sina egna processtabeller och Flyway lägger till ShedLock-tabellen för schemalagda jobb",
     "teknik": {
       "sprak": "Java 25",
       "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
-      "ovrigt": "Multimodulbygge (core, deployment, process, decision, workers samt workerpaket per verksamhetsområde), inbäddad Operaton-motor 2.1.3, dept44-scheduler med ShedLock"
+      "ovrigt": "Multimodulbygge (core, deployment, process, decision, workers samt workerpaket per verksamhetsområde), inbäddad Operaton-motor 2.2.2, dept44-scheduler med ShedLock"
     },
     "konfiguration": [
       "application.yml med URL och OAuth2-klientuppgifter (client_credentials) för Messaging, SupportManagement, CareManagement och FinancialAid",
-      "Administratörskonto för motorns webapps (standard demo/demo – ska ersättas per miljö)",
-      "Cron-uttryck för schemalagda workers (bl.a. logger-worker och hämtning av beslutsunderlag för ekonomiskt bistånd)",
+      "Inget administratörskonto för motorns webapps i standardkonfigurationen – sätt OPERATON_BPM_ADMIN_USER_ID och OPERATON_BPM_ADMIN_USER_PASSWORD per miljö för att få ett",
+      "Cron-uttryck per worker (scheduler.<ämne>.cron, standard var femte sekund)",
+      "Processvariabler som aldrig skrivs till motorns historik (operaton.history.suppressed-variables) och största tillåtna längd för textvariabler (operaton.variables.max-string-length, standard 4000 tecken)",
       "MariaDB-anslutning; motorns schema hanteras av Operaton och ShedLock-tabellen av Flyway",
       "Anrop görs per kommun – municipalityId ingår i alla API-vägar"
     ],
@@ -4167,7 +4168,9 @@
       "Webapp-modulen är valbar – utelämnas den körs motorn headless; ingår den nås Operatons administrationsgränssnitt under /operaton.",
       "Ingen OpenAPI-specifikation finns incheckad i repot (integrationstesterna verifierar driftsättning och topics, inte specen), vilket avviker från dept44-standarden.",
       "Klientkontrakten mot beroende tjänster är egna, minimala specifikationer med version 1.0 – de speglar inte de fullständiga API:ernas versionsnummer.",
-      "Workerpaketet för CareManagement innehåller processtöd för ekonomiskt bistånd med normberäkning i flera steg (skapa, förbereda, fastställa) samt hämtning av komplement från Lifecare."
+      "Ekonomiskt bistånd bereds i ett enda steg (prepare-income-basis): hushållets personnummer hämtas från CareManagement vid varje körning, SSBTEK läses via FinancialAid, inkomsterna klassas mot publicerade DMN-tabeller och säsongsregeln för studiehjälp, och underlaget skickas till CareManagements normberäkning. Bara flaggan ssbtekError blir processvariabel.",
+      "En misslyckad arbetsuppgift prövas upp till fem gånger med fördubblad väntetid (15 sekunder upp till 5 minuter) innan motorn skapar en incident; en saknad eller feltypad processvariabel ger incident direkt.",
+      "Textvariabler över 4000 tecken avvisas med variabelns namn i stället för ett databasfel, och utpekade variabler hålls utanför motorns historiktabeller."
     ]
   },
   {
