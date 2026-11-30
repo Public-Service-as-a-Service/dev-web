@@ -69,7 +69,7 @@
       "repo": "api-service-aot-loader",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:07:53Z",
+      "pushed_at": "2026-11-27T07:43:40Z",
       "default_branch": "main"
     },
     {
@@ -141,7 +141,7 @@
       "repo": "api-service-caremanagement",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:31:29Z",
+      "pushed_at": "2026-11-30T06:50:40Z",
       "default_branch": "main"
     },
     {
@@ -173,7 +173,7 @@
       "repo": "api-service-checklist",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T10:14:50Z",
+      "pushed_at": "2026-11-25T08:52:00Z",
       "default_branch": "main"
     },
     {
@@ -245,7 +245,7 @@
       "repo": "api-service-datawarehousereader",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:33:50Z",
+      "pushed_at": "2026-11-25T11:32:12Z",
       "default_branch": "main"
     },
     {
@@ -293,7 +293,7 @@
       "repo": "api-service-education-data",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:11:50Z",
+      "pushed_at": "2026-11-27T11:07:26Z",
       "default_branch": "main"
     },
     {
@@ -309,7 +309,7 @@
       "repo": "api-service-email-reader",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:11:48Z",
+      "pushed_at": "2026-11-30T02:45:15Z",
       "default_branch": "main"
     },
     {
@@ -317,7 +317,7 @@
       "repo": "api-service-email-sender",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:31:44Z",
+      "pushed_at": "2026-11-30T06:57:53Z",
       "default_branch": "main"
     },
     {
@@ -405,7 +405,7 @@
       "repo": "api-service-json-schema",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:08:22Z",
+      "pushed_at": "2026-11-23T20:36:26Z",
       "default_branch": "main"
     },
     {
@@ -421,7 +421,7 @@
       "repo": "api-service-lifecare-integrator",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:11:09Z",
+      "pushed_at": "2026-11-30T07:03:37Z",
       "default_branch": "main"
     },
     {
@@ -461,7 +461,7 @@
       "repo": "api-service-messaging",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:11:29Z",
+      "pushed_at": "2026-11-23T21:16:26Z",
       "default_branch": "main"
     },
     {
@@ -517,7 +517,7 @@
       "repo": "api-service-operaton",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:33:49Z",
+      "pushed_at": "2026-11-27T12:51:41Z",
       "default_branch": "main"
     },
     {
@@ -533,7 +533,7 @@
       "repo": "api-service-party-assets",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:53:28Z",
+      "pushed_at": "2026-11-30T01:55:58Z",
       "default_branch": "main"
     },
     {
@@ -541,7 +541,7 @@
       "repo": "api-service-party-overview",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-17T13:20:43Z",
+      "pushed_at": "2026-11-27T15:22:36Z",
       "default_branch": "main"
     },
     {
@@ -557,7 +557,7 @@
       "repo": "api-service-postportalservice",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T12:11:21Z",
+      "pushed_at": "2026-11-25T15:42:30Z",
       "default_branch": "main"
     },
     {
@@ -613,7 +613,7 @@
       "repo": "api-service-seab-loader",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:32:13Z",
+      "pushed_at": "2026-11-30T06:16:55Z",
       "default_branch": "main"
     },
     {
@@ -661,7 +661,7 @@
       "repo": "api-service-support-management",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T14:00:01Z",
+      "pushed_at": "2026-11-27T13:52:31Z",
       "default_branch": "main"
     },
     {
@@ -709,7 +709,7 @@
       "repo": "api-service-web-message-collector",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T11:31:45Z",
+      "pushed_at": "2026-11-30T06:05:46Z",
       "default_branch": "main"
     },
     {
