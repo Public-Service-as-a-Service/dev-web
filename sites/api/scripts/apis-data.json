@@ -48,7 +48,7 @@
     "databas": "MariaDB; lagrar åtkomstgrupper med åtkomsttyper och behörighetsposter per kommun och namnrymd",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient genererad ur ActiveDirectory-specifikationen (openapi-generator), JPA med Specification-baserad filtrering, Resilience4j (circuit breaker mot ActiveDirectory)"
     },
     "konfiguration": [
@@ -111,7 +111,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j-circuit breaker mot DataWarehouseReader"
     },
     "konfiguration": [
@@ -170,7 +170,7 @@
     "databas": "MariaDB med Flyway-migrationer; insamlade Confluence-sidor och deras Eneo-koppling lagras per kommun, samt ShedLock-tabell för schemaläggningslås",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "ShedLock med JDBC-låsning för schemalagda jobb, OpenAPI Generator för Eneo-klienten, HMAC-signaturverifiering av webhooks"
     },
     "konfiguration": [
@@ -243,7 +243,7 @@
     "databas": "MariaDB med Flyway-migrationer; flödesdefinitioner lagras versionerade (sessioner hålls däremot i minnet)",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Apache PDFBox och Apache POI för dokumentextraktion, dept44-scheduler med ShedLock för sessionstädning, asynkron stegexekvering"
     },
     "konfiguration": [
@@ -307,7 +307,7 @@
     "databas": "Microsoft SQL Server (AlkT:s databas, strikt läsande anslutning, inga egna migrationer)",
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breaker mot Party), Spring Cache för klartexter och legalId-uppslag"
     },
     "konfiguration": [
@@ -430,7 +430,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 21",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient med Resilience4j circuit breaker mot FormpipeProxy, jsoup för XML-bearbetning av arkivmetadata"
     },
     "konfiguration": [
@@ -520,7 +520,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar historik, falloutposter, schemalagd fakturering och motpartsmappning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Schemalagda jobb med Shedlock-låsning, Caffeine-cache för partyId och KPI-data, Xsoup för tolkning av formulärdata"
     },
     "konfiguration": [
@@ -596,7 +596,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar fakturaposter, kontering, filkonfiguration och genererade fakturafiler",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Integration SFTP för filöverföring, schemalagda jobb med Shedlock-låsning, spring-filter för sökuttryck"
     },
     "konfiguration": [
@@ -657,7 +657,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "SOAP-klient genererad ur incheckad WSDL (MinutMiljoService), Feign med NTLM-autentisering mot Ecos"
     },
     "konfiguration": [
@@ -720,7 +720,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Egenutvecklad regelmotor (Rule/Criteria-abstraktioner), Feign-klient genererad ur PartyAssets-specifikationen, Guava"
     },
     "konfiguration": [
@@ -786,7 +786,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar endast tidsbegränsade åtkomsttokens för filhämtning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "SOAP-klient genererad ur ByggR:s WSDL (jaxb2-maven-plugin), Caffeine-cache av ByggR-svar, Thymeleaf för HTML-mallar, dept44-scheduler för schemalagd städning"
     },
     "konfiguration": [
@@ -864,7 +864,7 @@
     "databas": "MariaDB med Flyway-migrationer; batch- och arkivhistorik, felposter samt ShedLock-tabell för schemaläggningslås",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "SOAP-klient genererad ur ByggR:s WSDL, Resilience4j (retry och circuit breakers), ShedLock, jmimemagic för filtypsdetektering"
     },
     "konfiguration": [
@@ -889,45 +889,45 @@
     "kategori": "Ärendehantering",
     "status": null,
     "apiVersion": "1.0",
-    "ingress": "Ärendehantering för individ- och familjeomsorgen – i dag ansökningar om ekonomiskt bistånd – med intressenter, dokument, journal, meddelanden och beslut, drivna av BPMN-processer i Operaton och skrivna tillbaka till verksamhetssystemet Lifecare.",
+    "ingress": "Ärendehantering för individ- och familjeomsorgen – i dag ansökningar om ekonomiskt bistånd – med intressenter, meddelanden, normberäkning, beslut och utbetalning, drivna av BPMN-processer i Operaton och registrerade direkt i verksamhetssystemet Lifecare.",
     "beskrivning": [
-      "CareManagement är ärendemotorn bakom Draken, handläggarnas gränssnitt för ekonomiskt bistånd. Ärenden lagras per kommun och namespace med intressenter, dokument, journalanteckningar, anteckningar, remisser, tillstånd, notifieringar och en beslutslogg. Ärendetyperna beskrivs av API:et självt – statusar, roller och vilka fält ärendets data ska bära – och i dag finns tre: ny, förnyad och kompletterande ansökan om ekonomiskt bistånd.",
-      "För ekonomiskt bistånd läser tjänsten den sökandes historik direkt ur Lifecare FamilyCare – aktualiseringar, beräkningar, beslut och dokument – avgör vilken ansökan invånaren ska erbjudas, förifyller förnyade ansökningar och registrerar aktualiseringen i Lifecare. Inkomstunderlaget hämtas via kommunens FinancialAid-API (SSBTEK), och normberäkningen förbereds dagligen som ett utkast handläggaren kan justera rad för rad innan den skrivs till Lifecare efter beslut. Vissa skrivningar till Lifecare köas som RPA-jobb i UiPath Orchestrator.",
-      "När ett ärende skapas kan en BPMN-processinstans startas i Operaton med ärendet som affärsnyckel; väntande processteg återupptas via meddelandekorrelering, till exempel när en handläggare godkänner eller avslår. Konversationen mellan handläggare och sökande förs i ärendet, och ett nattligt jobb arkiverar meddelandehistoriken för avslutade ärenden som PDF i Lifecare. Beslutsloggen fungerar som revisionsspår för både systemgenererade rekommendationer och handläggarbeslut."
+      "CareManagement är ärendemotorn bakom Draken, handläggarnas gränssnitt för ekonomiskt bistånd. Ärenden lagras per kommun och namespace med intressenter, medhandläggare, anteckningar, remisser, tillstånd, notifieringar och en beslutslogg. Ärendetyperna beskrivs av API:et självt – statusar, roller och vilka fält ärendets data ska bära – och i dag finns tre: ny, förnyad och kompletterande ansökan om ekonomiskt bistånd.",
+      "För ekonomiskt bistånd arbetar handläggaren direkt mot Lifecare genom ärendet: tjänsten avgör vilken ansökan invånaren ska erbjudas, förifyller förnyade ansökningar och registrerar aktualiseringen i Lifecare. Normberäkningen förbereds dagligen som ett utkast med inkomstunderlaget från kommunens FinancialAid-API (SSBTEK). Handläggaren justerar det rad för rad och sparar det som en beräkning i Lifecare, och tjänsten visar när SSBTEK-uppgifterna senare skiljer sig från den sparade beräkningen. Beslut, utbetalningar, betalningsmottagare, journalanteckningar, dokument, bevakningar och jobbstimulans läses och skrivs direkt i Lifecare, och beslut och beräkningar kan hämtas som Lifecares egna PDF-utskrifter.",
+      "När ett ärende skapas kan en BPMN-processinstans startas i Operaton med ärendet som affärsnyckel; väntande processteg återupptas via meddelandekorrelering, till exempel när en handläggare beslutar. Konversationen mellan handläggare och sökande förs i ärendet, och ett nattligt jobb arkiverar meddelandehistoriken för avslutade ärenden som PDF i Lifecare. Beslutsloggen och händelseloggen fungerar som revisionsspår, och varje läsning och skrivning i Lifecare loggas på ärendet."
     ],
     "malgrupp": "Kommunens applikationer och verksamhetssystem",
     "funktioner": [
       {
         "titel": "Ärenden och ärendetyper",
-        "text": "Skapa, läsa, uppdatera och söka ärenden per kommun och namespace; ärendetyperna beskriver statusar, roller, datafält och beslutsalternativ som formulärstöd för klienter."
+        "text": "Skapa, läsa, uppdatera och söka ärenden per kommun och namespace med medhandläggare; ärendetyperna beskriver statusar, roller, datafält och beslutsalternativ som formulärstöd för klienter."
       },
       {
         "titel": "Ekonomiskt bistånd",
-        "text": "Prövning av vilken ansökan invånaren ska erbjudas (ny, förnyad eller kompletterande), förifyllnad från Lifecare, aktualisering, inkomstvarningar, bevakningar och avsnittsgodkännanden."
+        "text": "Prövning av vilken ansökan invånaren ska erbjudas (ny, förnyad eller kompletterande), förifyllnad från Lifecare, aktualisering, inkomstvarningar, beslutsförslag och SSBTEK-underlag för sökande, medsökande och barn."
       },
       {
         "titel": "Normberäkning",
-        "text": "Dagligt förberett beräkningsutkast med personer, inkomster och utgifter som handläggaren kan redigera, ta bort och återställa rad för rad, och som skrivs till Lifecare först efter beslut."
+        "text": "Dagligt förberett beräkningsutkast med personer, inkomster och utgifter som handläggaren kan redigera, ta bort och återställa rad för rad, sparar som beräkning i Lifecare och fortsätter att justera där tills beslutet låser den."
       },
       {
-        "titel": "Lifecare-historik",
-        "text": "Den sökandes aktualiseringar, beräkningar, beslut och dokument läses direkt ur Lifecare FamilyCare, inklusive dokumentinnehåll som PDF och om utbetalningen är verkställd."
+        "titel": "Beslut och utbetalning i Lifecare",
+        "text": "Beslut sparas och ändras i Lifecare med beslutstyper och orsaker därifrån, utbetalningar och betalningsmottagare registreras på insatsen, och tjänsten visar om utbetalningen för ansökningsmånaden är registrerad. Beslut och beräkning kan hämtas som PDF."
       },
       {
         "titel": "Processautomation",
-        "text": "Ärenden kan starta en BPMN-processinstans i Operaton; BPMN-meddelanden korreleras till processinstansen och RPA-jobb köas i UiPath Orchestrator."
+        "text": "Ärenden kan starta en BPMN-processinstans i Operaton; BPMN-meddelanden korreleras till processinstansen, och processtarter och meddelanden som inte gick fram görs om automatiskt."
       },
       {
         "titel": "Dokument, journal och anteckningar",
-        "text": "Formella handlingar och journalanteckningar kan låsas till oföränderliga poster; anteckningar, remisser med svar och tillstånd med giltighetstid hanteras per ärende."
+        "text": "Journalanteckningar, dokument, bevakningar och jobbstimulansperioder läses och skrivs direkt i Lifecare; anteckningar, remisser med svar och tillstånd med giltighetstid hanteras per ärende."
       },
       {
         "titel": "Konversation och notifieringar",
-        "text": "Meddelanden mellan handläggare och sökande med bilagor och lässtatus, samt notifieringar till mottagare som kvitteras och rensas efter 30 dagar."
+        "text": "Meddelanden mellan handläggare och sökande med bilagor och lässtatus, samt notifieringar till mottagare som kvitteras, markeras som hanterade och rensas efter 30 dagar."
       },
       {
         "titel": "Händelselogg, statushistorik och statistik",
-        "text": "Vem-gjorde-vad-logg för varje läsning och skrivning, statusövergångar per ärende och ärendestatistik för handläggargränssnittet."
+        "text": "Vem-gjorde-vad-logg för varje läsning och skrivning, per ärende och per användare, statusövergångar per ärende, ärendestatistik och användarinställningar för handläggargränssnittet."
       }
     ],
     "beroenden": [
@@ -937,9 +937,14 @@
         "usage": "Startar processinstanser, uppdaterar processvariabler och korrelerar BPMN-meddelanden för ärendenas processer."
       },
       {
+        "name": "LifecareIntegrator",
+        "version": "1.0",
+        "usage": "Enda vägen till Lifecare: läser och skriver i FamilyCare (person, aktualiseringar, beräkningar, beslut, utbetalningar, dokument) och anropar Lifecares ProfessionalWeb-resurser för normberäkning, beslut, utbetalningar, journal, dokument, bevakningar, jobbstimulans och PDF-utskrifter."
+      },
+      {
         "name": "Citizen",
         "version": "v3",
-        "usage": "Översätter partyId till personnummer innan Lifecare och FinancialAid anropas."
+        "usage": "Slår upp personnummer och skyddad identitet: för normberäkningens personer, nya bevakningar, SSBTEK-underlaget och spärren vid skyddad identitet."
       },
       {
         "name": "FinancialAid",
@@ -958,32 +963,32 @@
       }
     ],
     "integrationer": [
-      "Lifecare FamilyCare (Tietoevry – individ- och familjeomsorgens verksamhetssystem, domän och API-nyckel)",
-      "UiPath Orchestrator (RPA-kö för skrivningar till Lifecare)"
+      "Lifecare FamilyCare och ProfessionalWeb (Tietoevry – individ- och familjeomsorgens verksamhetssystem), nås bara via LifecareIntegrator"
     ],
-    "databas": "MariaDB med Flyway-migrationer; ärenden, intressenter, dokument, journal, anteckningar, meddelanden, remisser, tillstånd, notifieringar, beslut, händelselogg, statushistorik, formulärögonblicksbilder, beräkningsutkast och namespace-konfiguration lagras per kommun och namespace",
+    "databas": "MariaDB med Flyway-migrationer; ärenden, intressenter, medhandläggare, anteckningar, meddelanden, remisser, tillstånd, notifieringar, beslut, händelselogg, statushistorik, formulärögonblicksbilder, beräkningsutkast med SSBTEK-avstämning, köade processmeddelanden, användarinställningar och namespace-konfiguration lagras per kommun och namespace",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Modulith (en modul per domän med händelsedriven koppling), Resilience4j, spring-filter (turkraft) för dynamiska sökfilter, JPA/Hibernate med auditering, PDFBox och Apache POI för PDF-sammanslagning och dokumentkonvertering, dept44-scheduler med ShedLock"
     },
     "konfiguration": [
-      "application.yml med URL och OAuth2-klientuppgifter för Operaton, Citizen, FinancialAid, Messaging, Templating och UiPath Orchestrator",
-      "Lifecare FamilyCare: bas-URL, domän och API-nyckel (valfri separat nyckel för användarkatalogen) samt 13 månaders tillbakablick för behörighetsprövningen",
-      "RPA är avstängt som standard – varje köläggning blir då en loggad no-op; kö och Orchestrator-mapp per kommun konfigureras",
-      "Regler för ekonomiskt bistånd: 90 dagars fönster för dubbla ansökningar, 30 dagars spärr för nyligen avslutade ärenden och en testflagga (return-all-types) som aldrig ska sättas i produktion",
-      "Två schemalagda jobb med ShedLock: notifieringsrensning kl. 02:00 och arkivering av meddelandehistorik kl. 03:30",
+      "application.yml med URL och OAuth2-klientuppgifter för Operaton, LifecareIntegrator, Citizen, FinancialAid, Messaging och Templating – tjänsten startar inte utan LifecareIntegrators uppgifter",
+      "Lifecare: 13 månaders tillbakablick för behörighetsprövningen, 36 månader för återkrav, vilka beslutsinsatser och journalområden (EK) som hör till ekonomiskt bistånd samt katalogvärden för nya aktualiseringar; Lifecare-kontot och utskriftsmallarna ligger i LifecareIntegrator",
+      "Regler för ekonomiskt bistånd: 90 dagars fönster för dubbla ansökningar, en spärr för nyligen avslutade ärenden (30 dagar) som är avstängd som standard och en testflagga (return-all-types) som aldrig ska sättas i produktion",
+      "Fyra schemalagda jobb med ShedLock: omsändning av processmeddelanden varje minut, omstart av misslyckade processtarter var femte minut, notifieringsrensning kl. 02:00 och arkivering av meddelandehistorik kl. 03:30",
       "MariaDB-anslutning; databasschemat versionshanteras med Flyway",
       "Anrop görs per kommun och namespace – municipalityId och namespace ingår i API-vägarna"
     ],
     "anteckningar": [
-      "Specifikationen har växt från 40 till 126 operationer utan versionsbyte (info.version är fortfarande 1.0); resurserna för fria ärende- och intressentparametrar har tagits bort och ersatts av typade ärendedata per ärendetyp.",
-      "Behörighetsprövningen väger samman befintliga ärenden i CareManagement och Lifecare, ansökningsmånad och nyligen avslutade ärenden; ett ärende som skapas inom 30 dagar efter ett avslutat fryses för manuell granskning – enligt konfigurationen i application.yml och specifikationen.",
-      "Normberäkningen förbereds dagligen utan skrivning till Lifecare; handläggarens radändringar överlever den dagliga uppdateringen, och beräkningen skrivs till Lifecare först efter beslut – enligt specifikationens beskrivning av beräkningsresurserna.",
-      "Tjänsten gör inga utbetalningar själv – den läser bara om Lifecares manuella utbetalning för ansökningsmånaden är verkställd.",
+      "Specifikationen har växt till 156 operationer utan versionsbyte (info.version är fortfarande 1.0). Ärendets egna dokument, journalanteckningar, bevakningar, avsnittsgodkännanden och RPA-uppgifter är borttagna – tabellerna tas bort i migrationerna V1_21, V1_29 och V1_34 – och ersatta av resurser som läser och skriver direkt i Lifecare.",
+      "All trafik till Lifecare går via LifecareIntegrator; tjänsten har ingen egen Lifecare-nyckel eller session längre, och UiPath-kön för RPA är borttagen – verifierat i LifecareIntegratorClient, ProfessionalWebIntegratorClient och application.yml.",
+      "ProfessionalWeb är Lifecares interna, odokumenterade och oversionerade gränssnitt; tjänsten skickar tillbaka Lifecares egna objekt med få ändrade fält och loggar aldrig trafiken, eftersom den bär personnummer – enligt ProfessionalWebClient och logbook-undantaget i application.yml.",
+      "Behörighetsprövningen väger samman befintliga ärenden i CareManagement och Lifecare och ansökningsmånaden. Spärren för nyligen avslutade ärenden är avstängd som standard, eftersom den annars hade fryst nästa månads vanliga förnyade ansökan – verifierat i RecentlyClosedErrandService.",
+      "Normberäkningen förbereds dagligen utan skrivning till Lifecare. Handläggaren sparar den i Lifecare, beslutet sparar den som slutlig, och utkastet tas sedan bort – verifierat i ErrandLifecareCalculationService och migrationen V1_27.",
+      "Tjänsten registrerar utbetalningar i Lifecare men betalar inte ut själv. En registrering skickas aldrig om, och en likadan utbetalning som redan finns i Lifecare avvisas – verifierat i LifecarePaymentRegistrationService.",
       "Klienter mot Messaging och Templating är konfigurerade i integrationslagret men anropas inte från tjänstelagret – verifierat med sökning i koden.",
-      "Processtart är frivillig: anges inget processdefinitionsnamn skapas ärendet utan processinstans – verifierat i ProcessService.",
-      "README är fortfarande mallens platshållartext och beskriver inte tjänsten – koden och specifikationen är sanningskällan."
+      "Processtart är frivillig: anges inget processdefinitionsnamn skapas ärendet utan processinstans – verifierat i ProcessService. En start som misslyckas görs om av FinancialAssistanceProcessStartRetryScheduler.",
+      "README är fortfarande mallens platshållartext och beskriver inte tjänsten; repot har i stället en dokumentationsmapp (docs/) om arkitektur, datamodell och integrationer – koden och specifikationen är sanningskällan."
     ]
   },
   {
@@ -1096,7 +1101,7 @@
     "databas": "MariaDB med Flyway-migrationer; ärenden med beslut, parter och bilagor lagras tillsammans med Javers-ändringshistorik",
     "teknik": {
       "sprak": "Java 21",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Javers för ändringshistorik, schemalagda jobb med Shedlock-låsning (dept44-starter-scheduler), Resilience4j (circuit breakers), Feign-klienter, Logbook för anropsloggning"
     },
     "konfiguration": [
@@ -1196,7 +1201,7 @@
     "databas": "MariaDB med Flyway-migrationer; cachade företagsärenden och statusmappningar lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Parallella uppslag med CompletableFuture och MDC-medveten trådpool, schemalagda jobb med Dept44Scheduled/Shedlock, Resilience4j (circuit breakers)"
     },
     "konfiguration": [
@@ -1295,7 +1300,7 @@
     "databas": "MariaDB med Flyway-migrationer; inkommande ärenden och mappningen mellan externa ärende-id:n och verksamhetssystemens diarienummer lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "SOAP-klienter (genererade ur WSDL) mot ByggR, Ecos och EDP Future, Failsafe-återförsökspolicyer, asynkron hantering via Springs applikationshändelser, Resilience4j (circuit breakers)"
     },
     "konfiguration": [
@@ -1383,7 +1388,7 @@
     "databas": "MariaDB med Flyway-migrationer; mallar, medarbetarchecklistor, framdrift, delegeringar och initieringsinformation lagras per kommun",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "dept44-scheduler med ShedLock för fem schemalagda jobb, Resilience4j mot beroende tjänster, e-postmall incheckad under src/main/resources/templates"
     },
     "konfiguration": [
@@ -1455,7 +1460,7 @@
     "databas": "MariaDB med Flyway-migrationer; används enbart för ShedLock-tabellen som låser de schemalagda jobben",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Poiji för Excel-inläsning, ShedLock för schemalagda jobb, Logbook-filter som maskerar base64-innehåll i loggar"
     },
     "konfiguration": [
@@ -1510,7 +1515,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar konfigurationer och deras nyckel-värdepar med unikhetskrav per kommun, applikation och namespace",
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Renodlad CRUD-tjänst utan externa integrationer"
     },
     "konfiguration": [
@@ -1566,7 +1571,7 @@
     "databas": "MariaDB med Flyway-migrationer; kontaktinställningar, kanaler, delegat-relationer och filter lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Ingen integration mot andra mikrotjänster – tjänsten är ett fristående register"
     },
     "konfiguration": [
@@ -1636,7 +1641,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar avtal, intressenter, villkor, bilagor samt en utkorg (outbox) för faktureringshändelser",
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Transaktionellt outbox-mönster med omförsök för händelsepublicering, ShedLock för schemalagda jobb, optimistisk låsning av avtal"
     },
     "konfiguration": [
@@ -1697,7 +1702,7 @@
     "databas": "MariaDB; tabeller för organisation och medarbetare som fylls av importen (baseline-skript finns i repot, Flyway är avstängt i konfigurationen)",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Jackson dataformat-csv för CSV-parsning, Apache Commons VFS2 + JSch för SFTP, JdbcTemplate med batchuppdateringar, dept44-scheduler med ShedLock"
     },
     "konfiguration": [
@@ -1757,7 +1762,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient genererad från DataWarehouseReaders API-kontrakt, Resilience4j (circuit breaker)"
     },
     "konfiguration": [
@@ -1818,7 +1823,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Egen RDF/XML-hantering (parsning, generering och sammanslagning av DCAT-element), RestClient för källhämtning"
     },
     "konfiguration": [
@@ -1887,7 +1892,7 @@
     "databas": "Microsoft SQL Server – läser direkt ur Stadsbackens datalager (inga egna migrationer; schemat ägs av datalagret)",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "JPA mot SQL Server med lagrade procedurer och JDBC-frågor, Caffeine-cache för Party-uppslag, Resilience4j circuit breaker mot Party och mot samtliga stadsbacken-repositories"
     },
     "konfiguration": [
@@ -1961,7 +1966,7 @@
     "databas": "MariaDB; används för schemaläggningslås (ShedLock) – Flyway-migrationen finns men är avstängd som standard",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Apache CXF för SOAP mot Skatteverket med signering (kod från Mina meddelanden), Resilience4j circuit breakers, ShedLock"
     },
     "konfiguration": [
@@ -2042,7 +2047,7 @@
     "databas": "MariaDB med Flyway-migrationer; brev, bilagor, signeringsinformation och avsändarorganisationer (tenants) lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Apache PDFBox och OpenPDF för sammanslagning av kvitto-PDF:er, Jilt för builders, ShedLock för schemalagda jobb"
     },
     "konfiguration": [
@@ -2110,7 +2115,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar störningar, berörda parter och prenumerationer med opt-out-inställningar",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breaker mot Messaging), ShedLock för schemalagda jobb, Apache Commons Text för mallhantering"
     },
     "konfiguration": [
@@ -2178,7 +2183,7 @@
     "databas": "MariaDB med Flyway-migrationer; dokumentmetadata, revisioner och filernas binärdata lagras i databasen",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient mot Eventlog, JPA/Hibernate för lagring, filinnehåll strömmas som BLOB:ar"
     },
     "konfiguration": [
@@ -2262,7 +2267,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers och retry mot beroende tjänster), Feign-klienter; ingen egen databas – tillståndet ligger hos leverantören och i Postportalservice"
     },
     "konfiguration": [
@@ -2289,7 +2294,7 @@
     "beskrivning": [
       "EducationData är kommunens API för utbildningsutbudet. Schemalagda jobb hämtar utbildningstillfällen, utbildningsinformation och utbildningsanordnare från Skolverkets SUSA-navet varje dag. Tjänsten sparar bara de utbildningstillfällen som ges i kommunen, tillsammans med den information och de anordnare som hör till dem.",
       "Utöver SUSA-navet hämtas referensdata om utbildningsområden och inriktningar från Skolverkets Planned Educations-API (v4). Utbildningarna kopplas sedan till sina områden, så att du kan filtrera på dem.",
-      "Via API:et söker du bland utbildningarna med fritext och filter, till exempel område, studieort, studietakt, skolform och datum för start och ansökan. Du kan också hämta en enskild utbildning med anordnarens namn och webbplats, och få statistik över pågående, planerade och avslutade utbildningar under en period. Varje dags insamling sparas för sig, så du kan välja vilket insamlingsdatum du frågar mot. Utan datum används den senaste insamlingen."
+      "Via API:et söker du bland utbildningarna med fritext och filter, till exempel område, studieort, studietakt, skolform och datum för start och ansökan. Du kan också hämta en enskild utbildning med anordnarens namn och webbplats, skolans namn och en länk till ansökan, och få statistik över pågående, planerade och avslutade utbildningar under en period. Varje dags insamling sparas för sig, så du kan välja vilket insamlingsdatum du frågar mot. Utan datum används den senaste insamlingen."
     ],
     "malgrupp": "Kommunens applikationer och verksamhetssystem",
     "funktioner": [
@@ -2299,7 +2304,7 @@
       },
       {
         "titel": "Hämta en utbildning",
-        "text": "Hämtar ett utbildningstillfälle med tillhörande utbildningsinformation, anordnarens namn och anordnarens webbplats."
+        "text": "Hämtar ett utbildningstillfälle med tillhörande utbildningsinformation, anordnarens namn och webbplats, skolans namn (främst för gymnasieskolor) och en länk till ansökan."
       },
       {
         "titel": "Statistik över utbudet",
@@ -2319,10 +2324,10 @@
       "Skolverkets SUSA-navet (nationell utbildningsdata: utbildningstillfällen, utbildningsinformation, anordnare)",
       "Skolverkets Planned Educations-API v4 (utbildningsområden och inriktningar)"
     ],
-    "databas": "MariaDB med Flyway-migrationer; lagrar insamlade JSON-sidor (gzip-komprimerade) från SUSA-navet, utbildningstillfällen, utbildningsinformation och anordnare per insamlingsdatum samt referenskategorier och deras kopplingar till utbildningarna",
+    "databas": "MariaDB med Flyway-migrationer; lagrar insamlade JSON-sidor (gzip-komprimerade) från SUSA-navet, utbildningstillfällen (med ansökningslänk), utbildningsinformation och anordnare (med skolnamn) per insamlingsdatum samt referenskategorier och deras kopplingar till utbildningarna",
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "OpenFeign-klienter mot Skolverkets API:er, ShedLock för schemalagda jobb"
     },
     "konfiguration": [
@@ -2335,7 +2340,8 @@
     "anteckningar": [
       "Ingen OpenAPI-specifikation finns incheckad i repot. API-ytan är härledd ur resursklasserna EducationResource och StatisticsResource.",
       "Varje dags insamling sparas för sig: jobben tar först bort dagens poster och skriver sedan nya, och anropen tar ett valfritt datum som annars blir det senaste insamlingsdatumet – verifierat i EducationService.",
-      "Bara utbildningstillfällen med studieort i en kommun i municipality-whitelist sparas, och bara de anordnare som har ett sparat utbildningstillfälle – verifierat i EducationEventsService och EducationProvidersService.",
+      "Bara utbildningstillfällen med studieort i en kommun i municipality-whitelist sparas, och bara de anordnare som har ett sparat utbildningstillfälle – verifierat i EducationEventsService och EducationProvidersService. Ett utbildningstillfälle utan studieort (till exempel gymnasieutbildningar i SUSA-navet) får anordnarens besöksadress som studieort, om adressen ligger i en kommun i listan.",
+      "Skolans namn läses ur anordnarens tillägg i SUSA-navet och ansökningslänken ur utbildningstillfällets ansökningsuppgifter (migrationen V1_6). Skolformer som inte finns i SUSA-navets specifikation (3.0.4) sparas som tomma i stället för som texten unknown_default_open_api – verifierat i EducationProvidersMapper, EducationEventsMapper och EducationInfosMapper.",
       "SUSA-navets JSON-svar sparas också rått och gzip-komprimerat per sida, som underlag för uppbyggnaden av utbildningsposterna.",
       "Referenskategorierna från Planned Educations-API uppdateras på plats: befintliga kategorier matchas på område och inriktning, och ett tomt svar avbryter importen med felet Bad Gateway. Kopplingarna mellan utbildningar och kategorier byggs först upp i en mellantabell och ersätter de gamla bara om alla inriktningar gick att hämta – verifierat i PlannedEducationService.",
       "README är i stort en ofylld mall (bl.a. platshållartexter i beskrivning och beroendelista) – uppgifterna ovan är härledda ur koden."
@@ -2384,7 +2390,7 @@
     "databas": "Microsoft SQL Server (läsande åtkomst mot en färdig vy, inga egna migrationer)",
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Caffeine-cache för filtervärden, JPA Specifications för dynamisk filtrering"
     },
     "konfiguration": [
@@ -2450,7 +2456,7 @@
     "databas": "MariaDB med Flyway-migrationer; inkomna e-postmeddelanden med bilagor samt krypterade brevlådeuppgifter lagras i databasen",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "EWS Java API, Microsoft Graph SDK, ShedLock för schemaläggningslås, AES-kryptering av lagrade inloggningsuppgifter"
     },
     "konfiguration": [
@@ -2511,7 +2517,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Microsoft Graph SDK och Azure Identity för Graph-utskick, Jakarta Mail för SMTP, Logbook för anropsloggning"
     },
     "konfiguration": [
@@ -2566,7 +2572,7 @@
     "databas": "MariaDB med Flyway-migrationer; händelser och deras metadata lagras per kommun med index på logKey och metadata-nycklar",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "spring-filter (turkraft) för dynamiska sökfilter, JPA/Hibernate"
     },
     "konfiguration": [
@@ -2623,7 +2629,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Web Services (WebServiceTemplate) med JAXB-genererade klasser från SSBTEK:s kontrakt (v10)"
     },
     "konfiguration": [
@@ -2686,7 +2692,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar hämtscheman per adress, avfallstyp och hämtdatum",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Apache Commons VFS2 och JSch för SFTP, Jackson CSV för filtolkning, ShedLock för schemalagda jobb"
     },
     "konfiguration": [
@@ -2755,7 +2761,7 @@
     "databas": "MariaDB med Flyway-migrationer; felanmälningar med status, kategori och bilagor lagras per kommun",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers), Feign-klienter, Messaging-modeller genereras vid bygget ur incheckad OpenAPI-specifikation, HTML-mall för e-postutskick"
     },
     "konfiguration": [
@@ -2821,7 +2827,7 @@
     "databas": "MariaDB med Flyway-migrationer; kopplingen mellan POB-ärenden och Jira-issues lagras med synkroniseringstillstånd",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Jira-klient (chavaillaz jira-client 2.2.8), schemalagt synkroniseringsjobb med Shedlock-låsning, Resilience4j (circuit breakers)"
     },
     "konfiguration": [
@@ -2879,7 +2885,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j-circuit breaker mot DataWarehouseReader"
     },
     "konfiguration": [
@@ -2950,7 +2956,7 @@
     "databas": "MariaDB med Flyway-migrationer; delegeringar och deras anläggningar lagras i databasen (uppgifterna om installerad bas lagras inte utan hämtas vid varje anrop)",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j-circuit breaker mot DataWarehouseReader"
     },
     "konfiguration": [
@@ -3019,7 +3025,7 @@
     "databas": "MariaDB med Flyway-migrationer för fakturacache och PDF-lagring; separat skrivskyddad SQL Server-anslutning mot Raindance",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Batch för synkroniserings-, backup- och återställningsjobb med Shedlock-låsning, jcifs-ng för Samba-åtkomst, mssql-jdbc mot Raindance"
     },
     "konfiguration": [
@@ -3100,7 +3106,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar batchar, fakturaposter och leveransstatus för uppföljning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "jcifs-ng för SMB-åtkomst mot Raindance, Resilience4j (circuit breaker mot Messaging), Thymeleaf för rapportmallar, schemalagd körning per batchtyp"
     },
     "konfiguration": [
@@ -3170,7 +3176,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers mot båda beroende tjänsterna), Logbook för anropsloggning"
     },
     "konfiguration": [
@@ -3228,7 +3234,7 @@
     "databas": "MariaDB med Flyway-migrationer; JSON-scheman, UI-scheman och versionsinformation",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "networknt json-schema-validator 3.0.6 för validering, Caffeine-cache för kompilerade scheman, Mavens ComparableVersion för versionsjämförelser"
     },
     "konfiguration": [
@@ -3281,7 +3287,7 @@
     "databas": "MariaDB med Flyway-migrationer; adresser, licensinnehavare, serveringsnummer och tilldelningar lagras per kommun",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "dept44-scheduler med ShedLock för det dagliga jobbet som stänger utgångna tilldelningar, Apache Commons CSV för importen"
     },
     "konfiguration": [
@@ -3305,17 +3311,18 @@
     "kategori": "Integration",
     "status": null,
     "apiVersion": "1.0",
-    "ingress": "Läser och skapar socialtjänstinformation i verksamhetssystemet Lifecare – beslut, utredningar, verkställigheter, aktualiseringar och beräkningar – för kommunens applikationer.",
+    "ingress": "Läser och skapar socialtjänstinformation i verksamhetssystemet Lifecare – beslut, utredningar, verkställigheter, aktualiseringar och beräkningar – och stöder handläggningen i Lifecares handläggarwebb, för kommunens applikationer.",
     "beskrivning": [
-      "Socialtjänstens verksamhetssystem Lifecare (Tietoevry) består av flera delsystem med egna, äldre API:er. LifecareIntegrator kapslar in två av dem – äldreomsorgens Elderly care (EC) och individ- och familjeomsorgens Family care (FC) – bakom ett gemensamt, modernt API så att kommunens applikationer slipper hantera delsystemens olikheter, autentisering och personnummer.",
+      "Socialtjänstens verksamhetssystem Lifecare (Tietoevry) består av flera delsystem med egna, äldre API:er. LifecareIntegrator kapslar in tre av dem – äldreomsorgens Elderly care (EC), individ- och familjeomsorgens Family care (FC) och handläggarwebben ProfessionalWeb – bakom ett gemensamt, modernt API så att kommunens applikationer slipper hantera delsystemens olikheter, autentisering och personnummer.",
       "API:et erbjuder en samlad beslutsresurs som hämtar och slår ihop beslut från tre källor: äldreomsorgens SoL- och LSS-beslut samt familjeomsorgens beslut. Därutöver exponeras familjeomsorgens ärendeinformation – utredningar, verkställigheter, resursfördelningar, aktualiseringar (ärendeinflöde), ekonomiska beräkningar, utbetalningar, dokument, insatser, personuppgifter och kontakter.",
-      "Personer identifieras genomgående med partyId i det publika API:et. Tjänsten översätter partyId till personnummer via Party-API:et innan Lifecare anropas – personnumret exponeras aldrig utåt."
+      "Genom handläggarwebben kan kommunens handläggningsstöd dessutom arbeta direkt i Lifecare: göra och ändra beräkningar, fatta beslut, registrera utbetalningar och betalningsmottagare, skriva journalanteckningar och dokument, hantera påminnelser och jobbstimulans samt ta fram Lifecares egna utskrifter som PDF.",
+      "Personer identifieras med partyId i API:ets vägar. Tjänsten översätter partyId till personnummer via Party-API:et innan Lifecare anropas. I svaren från äldre- och familjeomsorgens resurser ersätts personnummer med partyId; handläggarwebbens resurser lämnar däremot Lifecares uppgifter oförändrade."
     ],
     "malgrupp": "Kommunens applikationer och verksamhetssystem",
     "funktioner": [
       {
         "titel": "Samlade beslut",
-        "text": "En gemensam beslutsresurs som hämtar och sammanfogar beslut från äldreomsorgen (SoL och LSS) och familjeomsorgen, sorterade på beslutsdatum. Ett enskilt beslut hämtas med källa, lag och beslutsid, eftersom id:t bara är unikt inom sitt källsystem."
+        "text": "En gemensam beslutsresurs som hämtar och sammanfogar beslut från äldreomsorgen (SoL och LSS) och familjeomsorgen, sorterade på beslutsdatum. Ett enskilt beslut hämtas med källa, lag och beslutsid, eftersom id:t bara är unikt inom sitt källsystem. Saknas handläggarens namn i ett beslut från äldreomsorgen kompletteras det."
       },
       {
         "titel": "Utredningar och verkställigheter",
@@ -3336,36 +3343,51 @@
       {
         "titel": "Dokument",
         "text": "Listar dokument och hämtar dokumentinnehåll ur familjeomsorgen."
+      },
+      {
+        "titel": "Handläggning i handläggarwebben",
+        "text": "Skapar, läser och ändrar beräkningar, beslut, utbetalningar, journalanteckningar, dokument, påminnelser och jobbstimulans i Lifecares handläggarwebb, och hämtar beslut, beräkningar och dokument som PDF."
       }
     ],
     "beroenden": [
       {
         "name": "Party",
         "version": "2.1",
-        "usage": "Översätter partyId till personnummer innan Lifecare anropas."
+        "usage": "Översätter partyId till personnummer innan Lifecare anropas, och personnummer i Lifecares svar tillbaka till partyId."
+      },
+      {
+        "name": "Employee",
+        "version": "v2",
+        "usage": "Slår upp handläggarens namn när äldreomsorgens beslut bara har handläggarens id."
       }
     ],
     "integrationer": [
       "Lifecare Elderly care (Tietoevry, API-nyckelautentisering)",
-      "Lifecare Family care (Tietoevry, API-nyckelautentisering)"
+      "Lifecare Family care (Tietoevry, API-nyckelautentisering)",
+      "Lifecare ProfessionalWeb (Tietoevry, inloggning med integrationskonto via MobilityGuard)"
     ],
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
-      "ovrigt": "Feign-klienter genererade ur Lifecares Swagger-specifikationer, Resilience4j (circuit breakers mot EC och FC)"
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
+      "ovrigt": "Feign-klienter genererade ur Lifecares Swagger-specifikationer och integrationsklienterna, Resilience4j (circuit breakers mot EC, FC, ProfessionalWeb, Party och Employee), Caffeine-cache för Party-uppslag, jsoup för ProfessionalWebs inloggnings- och parameterformulär"
     },
     "konfiguration": [
-      "application.yml med URL, domän och API-nyckel för Lifecare EC respektive FC – nycklarna är hemligheter som sätts per miljö",
-      "OAuth2-klientuppgifter för Party-integrationen",
+      "application.yml med URL, domän och API-nyckel för Lifecare EC respektive FC – nycklarna är hemligheter som sätts per miljö; FC kan ha en separat nyckel för handläggaruppslagen",
+      "ProfessionalWeb konfigureras med URL, domän, federationsprofil och integrationskontots användarnamn och lösenord (alternativt en sessionscookie) samt intervall för att hålla sessionen vid liv; utan URL är integrationen avstängd",
+      "OAuth2-klientuppgifter för Party- och Employee-integrationerna",
       "Ingen databas – tjänsten är en ren integrationsfasad",
       "Anrop görs per kommun – municipalityId ingår i API-vägarna"
     ],
     "anteckningar": [
       "Den samlade beslutsresursen hämtar från tre källor (EC SoL, EC LSS och FC); en källa som inte svarar fäller inte hela anropet – dess beslut utelämnas och källan rapporteras som UNAVAILABLE i svaret – verifierat i DecisionService.",
-      "Alla personkopplade anrop översätter partyId till personnummer via Party; personnumret vidarebefordras till Lifecare men exponeras aldrig i det publika API:et – verifierat i FamilyCareService.",
-      "EC saknar datumfilter på beslutsdatum, så EC-beslut hämtas ofiltrerat och filtreras i tjänsten på giltighetsöverlapp mot den efterfrågade perioden; FC kräver ett datumfönster och får ett brett standardfönster om inget anges.",
-      "Autentiseringen mot Lifecare sker med domän och API-nyckel (X-API-Key), inte OAuth2."
+      "Alla personkopplade anrop översätter partyId till personnummer via Party; i EC- och FC-resurserna exponeras personnumret aldrig i svaren – verifierat i FamilyCareService och mapparna. ProfessionalWeb-resurserna skickar däremot Lifecares JSON oförändrad i båda riktningarna, personnummer inräknade – verifierat i ProfessionalWebService.",
+      "EC saknar datumfilter på beslutsdatum, så EC-beslut hämtas ofiltrerat och filtreras i tjänsten på giltighetsöverlapp mot den efterfrågade perioden; FC kräver ett datumfönster, och en gräns som lämnas öppen läser allt på den sidan (1900-01-01 respektive 2100-12-31) – verifierat i DateWindow.",
+      "Saknar ett EC-beslut handläggarens namn slås det upp i Employee; ett misslyckat uppslag utelämnar bara namnet och fäller aldrig beslutsläsningen – verifierat i EmployeeIntegration.",
+      "ProfessionalWeb nås med en session som tjänsten loggar in med integrationskontot (SAML via MobilityGuard) och håller vid liv med ett schemalagt anrop; vid uppdateringar måste id:t i anropets innehåll stämma med id:t i vägen – verifierat i ProfessionalWebSignIn, ProfessionalWebKeepAlive och ProfessionalWebService.",
+      "Anropet professional-web/exchange är en genomsläppning för CareManagement som bara når Lifecares api2- och RenderPdf-vägar och alltid svarar 200 med Lifecares svar som data – verifierat i ProfessionalWebExchangeRequest och ProfessionalWebResource.",
+      "Trafiken under professional-web loggas inte, eftersom den bär personnummer och fritext – undantaget i logbook-inställningen i application.yml.",
+      "Autentiseringen mot Lifecare EC och FC sker med domän och API-nyckel som frågeparametrar, inte OAuth2 – verifierat i ElderlyCareConfiguration och FamilyCareConfiguration."
     ]
   },
   {
@@ -3417,7 +3439,7 @@
     "databas": "SQL Server (externt ägd vy org_edw.vChefOrganisationer i datalagret); tjänsten läser enbart och har inga egna migrationer",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Caffeine-cache för medarbetarkontroller, Resilience4j-circuit breaker mot Employee"
     },
     "konfiguration": [
@@ -3476,7 +3498,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient med Resilience4j circuit breaker mot DataWarehouseReader"
     },
     "konfiguration": [
@@ -3551,7 +3573,7 @@
     "databas": "MariaDB med Flyway-migrationer; arkivets metadata, ämnesord (OCM), topografi och publiceringsstatus, personregister, sjömans- och mantalsregister, juridiska personer, arkivträdet samt institutioner kopplade till arkivnoderna",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "jcifs-ng för SMB-åtkomst till filservern, strömmande filleverans direkt till HTTP-svaret, Tika för MIME-typsdetektering av strömmade filer"
     },
     "konfiguration": [
@@ -3614,7 +3636,7 @@
     "databas": "MariaDB med Flyway-migrationer; konversationer, meddelanden, bilagor, lässtatus och sekvensnummer lagras i databasen",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "JPA med specifikationsbaserad filtrering, ShedLock för schemaläggningslås"
     },
     "konfiguration": [
@@ -3722,7 +3744,7 @@
     "databas": "MariaDB med Flyway-migrationer; alla utskick och leveranser lagras för status, historik och statistik",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers mot beroende tjänster), Logbook för anropsloggning"
     },
     "konfiguration": [
@@ -3781,7 +3803,7 @@
     "databas": "MariaDB med Flyway-migrationer; inställningarna lagras som typade nyckel-värde-par per kommun och avdelning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "JPA med specifikationsbaserad filtrering"
     },
     "konfiguration": [
@@ -3849,7 +3871,7 @@
     "databas": "MariaDB med Flyway-migrationer; fullmakter lagras med parter, giltighetsperiod och mjuk borttagning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klienter med circuit breakers via dept44"
     },
     "konfiguration": [
@@ -3903,7 +3925,7 @@
     "databas": "MariaDB med Flyway-migrationer; anteckningar och deras revisioner lagras per kommun",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "JSON-diff med zjsonpatch för revisionsjämförelser (RFC 6902)"
     },
     "konfiguration": [
@@ -3971,7 +3993,7 @@
     "databas": "MariaDB med Flyway-migrationer; medarbetare, organisationsenheter, grupper samt meddelanden med leveransstatus per mottagare lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Googles libphonenumber för validering och normalisering av telefonnummer, asynkron utskickshantering med Springs @Async"
     },
     "konfiguration": [
@@ -4044,7 +4066,7 @@
     "databas": "MariaDB med Flyway-migrationer; lagrar instanskonfiguration (med krypterade lösenord) och svartlistade familjer",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "SOAP-klient genererad ur Open ePlatforms WSDL (jaxb-maven-plugin), Feign-klienter, Resilience4j (circuit breakers), Logbook för anropsloggning"
     },
     "konfiguration": [
@@ -4130,7 +4152,7 @@
     "databas": "MariaDB; Operaton-motorn hanterar sina egna processtabeller och Flyway lägger till ShedLock-tabellen för schemalagda jobb",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Multimodulbygge (core, deployment, process, decision, workers samt workerpaket per verksamhetsområde), inbäddad Operaton-motor 2.1.3, dept44-scheduler med ShedLock"
     },
     "konfiguration": [
@@ -4276,7 +4298,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers mot Citizen och LegalEntity); ingen egen databas – tjänsten är tillståndslös"
     },
     "konfiguration": [
@@ -4377,7 +4399,7 @@
     "databas": "MariaDB med Flyway-migrationer; tillgångar, statusorsaker, JSON-scheman och tillgångars bilagor (filer, lagrade som blob) lagras i databasen",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers mot beroende tjänster), ShedLock för schemalagda jobb, fastexcel för PR3-importen"
     },
     "konfiguration": [
@@ -4456,7 +4478,7 @@
     "databas": "MariaDB; läser och statusuppdaterar tabellen procapita_raw med exporterade tillstånd (schemat förutsätts finnas – Flyway är avstängt)",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klienter genererade ur Party- och PartyAssets-specifikationerna (openapi-generator), JPA utan schemagenerering"
     },
     "konfiguration": [
@@ -4556,7 +4578,7 @@
     "databas": "MariaDB med Flyway-migrationer; utskick, mottagare, bilagor, signeringsärenden, användare och avdelningar lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Dedikerad trådpool (deliveryExecutor) för parallell leverans till många mottagare"
     },
     "konfiguration": [
@@ -4621,7 +4643,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25 (via dept44-föräldern)",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "OpenFeign-klienter mot Citizen och PartyAssets"
     },
     "konfiguration": [
@@ -4676,7 +4698,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Feign-klient genererad från Limes API-kontrakt, Caffeine-cache för metadata, Resilience4j (circuit breaker mot Lime)"
     },
     "konfiguration": [
@@ -4729,7 +4751,7 @@
     "databas": "MariaDB med Flyway-migrationer; relationer och relationstyper lagras per kommun",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "spring-filter (turkraft) för dynamiska sökfilter, JPA/Hibernate"
     },
     "konfiguration": [
@@ -4790,7 +4812,7 @@
     "databas": "MariaDB med Flyway-migrationer; påminnelser lagras med part, ärende, datum och utskicksstatus",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Dept44Scheduled/ShedLock för det schemalagda utskicket"
     },
     "konfiguration": [
@@ -4865,7 +4887,7 @@
     "databas": "MariaDB med Flyway-migrationer; mellanlagrar mottagna fakturor med status tills de exporterats och rensats",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Apache PDFBox och OpenPDF för PDF-sammanslagning, schemalagda jobb med Shedlock-låsning, Resilience4j (circuit breakers)"
     },
     "konfiguration": [
@@ -4950,7 +4972,7 @@
     "databas": "MariaDB med Flyway-migrationer; sessioner, kopplade filer och historik lagras för statusuppföljning och städning",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Resilience4j (circuit breakers mot samtliga integrationer), dept44-scheduler med ShedLock för schemalagd sessionstädning, asynkron initiering med @Async"
     },
     "konfiguration": [
@@ -5008,7 +5030,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Ingen persistens och inga externa integrationer – hela tjänsten är en enda REST-kontroller"
     },
     "konfiguration": [
@@ -5089,7 +5111,7 @@
     "databas": "MariaDB med Flyway-migrationer; inlästa ärenden och metadata om e-tjänstefamiljer lagras tills överföringen är klar och rensas därefter schemalagt",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Schemalagda jobb med Shedlock-låsning, asynkron jobbkörning via internt jobb-API, XML-tolkning av e-tjänsternas formulärdata"
     },
     "konfiguration": [
@@ -5150,7 +5172,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Retry för omförsök, Feign-klienter via dept44, Lombok"
     },
     "konfiguration": [
@@ -5211,7 +5233,7 @@
     "databas": "MariaDB med Flyway-migrationer; batchar, avdelningar och försändelser lagras tills batchen skickats och raderas därefter",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Spring Integration SFTP och JSch för SFTP, SMB-klient för Samba, ShedLock för schemaläggningslås, Resilience4j circuit breakers"
     },
     "konfiguration": [
@@ -5235,7 +5257,7 @@
     "slug": "support-management",
     "kategori": "Ärendehantering",
     "status": null,
-    "apiVersion": "18.5",
+    "apiVersion": "18.7",
     "ingress": "Ärendehanterings-API för supportärenden – skapar, uppdaterar och följer upp ärenden med kommunikation, revisioner och notifieringar åt kommunens kontaktcenter och verksamhetssystem.",
     "beskrivning": [
       "SupportManagement är motorn bakom kommunens hantering av supportärenden. API:et lagrar ärenden med klassificering, parter, prioritet, bilagor och parametrar, uppdelat per kommun och namnrymd (namespace) så att flera verksamheter kan använda samma tjänst med egna kategorier, statusar, roller och etiketter – all denna metadata administreras via API:et.",
@@ -5250,7 +5272,7 @@
       },
       {
         "titel": "Konfigurerbar metadata",
-        "text": "Kategorier, statusar, faser, roller, etiketter, kontaktorsaker och externa id-typer administreras per namnrymd via API:et."
+        "text": "Kategorier, statusar, faser, roller, etiketter, kontaktorsaker, externa id-typer och avslutskoder administreras per namnrymd via API:et."
       },
       {
         "titel": "Samlad ärendekommunikation",
@@ -5278,7 +5300,7 @@
       },
       {
         "titel": "Massutskick och bakgrundsjobb",
-        "text": "Ett e-postmeddelande kan skickas till många mottagare i ett ärendes kontext, och ärenden som inte rörts sedan ett angivet datum rensas ut i ett asynkront jobb vars förlopp kan följas och stoppas."
+        "text": "Ett e-postmeddelande kan skickas till många mottagare i ett ärendes kontext, och ärenden som inte rörts sedan ett angivet datum rensas ut i ett asynkront jobb vars förlopp kan följas och stoppas. Namnrymdens bakgrundsjobb kan listas, filtrerade på status och typ."
       },
       {
         "titel": "Validering och fältbehörighet",
@@ -5294,7 +5316,7 @@
       },
       {
         "titel": "Fritextsökning i ärenden",
-        "text": "Söker och räknar ärenden per namnrymd i ett OpenSearch-index med frågesyntax, sortering och gruppräkning; indexet kan byggas om för en namnrymd eller för alla."
+        "text": "Söker och räknar ärenden per namnrymd i ett OpenSearch-index med frågesyntax, sortering och gruppräkning; indexet kan byggas om för en namnrymd, som ett bakgrundsjobb vars förlopp kan följas, eller för alla."
       },
       {
         "titel": "Omstrukturering av etiketter",
@@ -5380,10 +5402,10 @@
       "Telia ACE – arbetsuppgifter (work items) skapas för ärenden som den inkommande e-posten berör; funktionen är avstängd som standard och slås på per namnrymd",
       "OpenSearch – sökindex för fritextsökning i ärenden; stängt av om miljön saknar OpenSearch"
     ],
-    "databas": "MariaDB med Flyway-migrationer; ärenden, kommunikation, revisioner, metadata, notifieringar samt yttranden, utredningar, beslut och åtgärder (gemensam hanteringsmodell) lagras per kommun och namnrymd",
+    "databas": "MariaDB med Flyway-migrationer; ärenden, kommunikation, revisioner, metadata (bland annat avslutskoder), notifieringar samt yttranden, utredningar, beslut och åtgärder (gemensam hanteringsmodell) lagras per kommun och namnrymd",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Schemalagda jobb med Shedlock-låsning, Resilience4j (circuit breakers), Feign-klienter, cachning av behörighetssnapshots, JSON-diff (zjsonpatch) för revisionsjämförelser"
     },
     "konfiguration": [
@@ -5408,7 +5430,8 @@
       "Från v17.0 (major) finns fritextsökning i ärenden (…/errands/search och …/errands/search/count, samt omindexering) mot ett OpenSearch-index som Hibernate Search håller; svaret mappas med samma fältbehörighet som den databasstödda listan – verifierat i ErrandSearchService.",
       "Sidoeffekter från ändringar kan stängas av med headern X-notify: false – då notifieras prenumeranter inte, men en ändring av en anteckning notifierar fortfarande de användare den annars når direkt (NOTIFY_HEADER i ServiceUtil).",
       "Från v17.1–17.2 finns processintegration mot pw-alkt, valfri per namnrymd och av som standard (processConsumer sätts i namnrymdskonfigurationen). Ärendehändelser läggs i en utkorg och levereras av ett minutjobb med nattlig städning; processen rapporterar sitt tillstånd tillbaka (PUT …/processes/{processInstanceId}), och bara en person – inte ett system – får starta en process eller skicka en signal (…/processes/start, …/processes/{id}/signals). Etiketternas attribut processKey och processStartMode styr vilken process ett ärende tillhör – verifierat i ErrandProcessResource och ProcessEventScheduler.",
-      "Från v18.2–18.5 kan ett ärende tas bort mjukt (POST …/errands/{errandId}/soft-delete) och återställas (…/restore). Ett mjukt borttaget ärende döljs i alla läsningar utom en listning vars filter anger deleted, kan inte tas bort medan en process körs på det, och rensas av ett nattligt jobb (03:00) efter softDeletedRetentionInDays i namnrymdskonfigurationen – en namnrymd utan inställning behåller dem. E-post i ett ärende kan nu ha flera mottagare och kopiemottagare (recipients, cc; recipient är föråldrat). De fristående anropen för att flytta och slå ihop etiketter är borttagna: all omstrukturering av etikettträdet går via …/metadata/labels/restructure, som körs som ett jobb i en enda transaktion – verifierat i ErrandSoftDeleteResource, EmailRequest och LabelRestructureRunner."
+      "Från v18.2–18.5 kan ett ärende tas bort mjukt (POST …/errands/{errandId}/soft-delete) och återställas (…/restore). Ett mjukt borttaget ärende döljs i alla läsningar utom en listning vars filter anger deleted, kan inte tas bort medan en process körs på det, och rensas av ett nattligt jobb (03:00) efter softDeletedRetentionInDays i namnrymdskonfigurationen – en namnrymd utan inställning behåller dem. E-post i ett ärende kan nu ha flera mottagare och kopiemottagare (recipients, cc; recipient är föråldrat). De fristående anropen för att flytta och slå ihop etiketter är borttagna: all omstrukturering av etikettträdet går via …/metadata/labels/restructure, som körs som ett jobb i en enda transaktion – verifierat i ErrandSoftDeleteResource, EmailRequest och LabelRestructureRunner.",
+      "Från v18.6–18.7 finns avslutskoder (resolution codes) som metadata per namnrymd (skapa, lista, hämta, ändra och ta bort under metadata/resolutioncodes). När namnrymden slår på valideringen RESOLUTION_CODE måste ett ärendes avslutsstatus, och den som en överlämning stänger källärendet med, vara en registrerad kod; en föråldrad kod godtas fortfarande. Omindexeringen av en namnrymd körs nu som ett bakgrundsjobb (SEARCH_REINDEX) som följs via jobbresursen, och det nattliga jobbet bygger om namnrymderna en i taget. Bakgrundsjobben kan listas med GET …/jobs – verifierat i MetadataResolutionCodeResource, ValidResolutionConstraintValidator och ErrandReindexService."
     ]
   },
   {
@@ -5458,7 +5481,7 @@
     "databas": null,
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Processorkedja för statusövergångar, Caffeine-cache för POB-konfiguration, Resilience4j (circuit breaker mot POB), Feign-klient"
     },
     "konfiguration": [
@@ -5521,7 +5544,7 @@
     "databas": "MariaDB med Flyway-migrationer; mallar med innehåll, metadata och versioner lagras i databasen",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "Pebble 4.1.2 som mallmotor, iText html2pdf för HTML-till-PDF, docx4j och Apache POI för Word-mallar, json-patch för uppdateringar"
     },
     "konfiguration": [
@@ -5587,7 +5610,7 @@
     "databas": "MariaDB med Flyway-migrationer; meddelanden, bilagor och körningsinformation per e-tjänstefamilj lagras här",
     "teknik": {
       "sprak": "Java 25",
-      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.1.0), byggd med Maven",
+      "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
       "ovrigt": "ShedLock för distribuerad låsning av den schemalagda insamlingen, Feign-klienter via dept44"
     },
     "konfiguration": [
