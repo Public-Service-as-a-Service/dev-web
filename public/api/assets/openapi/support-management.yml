@@ -5,9 +5,9 @@ info:
   license:
     name: MIT License
     url: https://opensource.org/licenses/MIT
-  version: "18.5"
+  version: "19.0"
 servers:
-- url: http://localhost:55502
+- url: http://localhost:35503
   description: Generated server url
 tags:
 - name: Configuration for namespace
@@ -30,10 +30,14 @@ tags:
   description: User notifications operations
 - name: Metadata for attachment purposes
   description: Attachment purpose metadata operations
+- name: Errand notes (SupportManagement)
+  description: "Operations on the notes of an errand, stored in SupportManagement"
 - name: Handover
   description: Errand handover operations
 - name: Errand JSON Parameters
   description: Errand JSON parameter operations
+- name: Metadata for resolution codes
+  description: Resolution code metadata operations
 - name: Subscribers
   description: "Subscriber CRUD operations. A subscriber describes who receives notifications\
     \ and how (channels, event filters, optional pause window)."
@@ -99,6 +103,8 @@ tags:
   description: Errand operations
 - name: Subscriber notifications
   description: Subscriber notification operations
+- name: Metadata for note categories
+  description: Note category metadata operations
 paths:
   /{municipalityId}/{namespace}/subscription-profiles/{profileId}/members:
     get:
@@ -5601,6 +5607,173 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/metadata/resolutioncodes:
+    get:
+      tags:
+      - Metadata for resolution codes
+      summary: Get resolution codes
+      description: Get all resolution codes for the namespace and municipality
+      operationId: getResolutionCodes
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResolutionCode"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      tags:
+      - Metadata for resolution codes
+      summary: Create resolution code
+      description: Create new resolution code for the namespace and municipality
+      operationId: createResolutionCode
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResolutionCode"
+        required: true
+      responses:
+        "201":
+          description: Successful operation
+          headers:
+            Location:
+              style: simple
+              schema:
+                type: string
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /{municipalityId}/{namespace}/metadata/phases:
     get:
       tags:
@@ -5919,6 +6092,173 @@ paths:
                 type: string
         "400":
           description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/metadata/notecategories:
+    get:
+      tags:
+      - Metadata for note categories
+      summary: Get note categories
+      description: Get all note categories for the namespace and municipality
+      operationId: getNoteCategories
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NoteCategory"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      tags:
+      - Metadata for note categories
+      summary: Create note category
+      description: Create new note category for the namespace and municipality
+      operationId: createNoteCategory
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NoteCategory"
+        required: true
+      responses:
+        "201":
+          description: Successful operation
+          headers:
+            Location:
+              style: simple
+              schema:
+                type: string
+        "400":
+          description: Bad Request
           content:
             application/problem+json:
               schema:
@@ -8824,7 +9164,7 @@ paths:
       tags:
       - Errand notes
       summary: Find errand notes
-      description: Find the errand notes that matches the provided attributes
+      description: "Find the errand notes that matches the provided attributes. Deprecated, use /{municipalityId}/{namespace}/errands/{errandId}/errand-notes instead"
       operationId: findErrandNotes
       parameters:
       - name: namespace
@@ -8906,11 +9246,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
     post:
       tags:
       - Errand notes
       summary: Create errand note
-      description: Creates a new errand note based on the supplied attributes
+      description: "Creates a new errand note based on the supplied attributes. Deprecated, use /{municipalityId}/{namespace}/errands/{errandId}/errand-notes instead"
       operationId: createErrandNote
       parameters:
       - name: namespace
@@ -8994,6 +9335,7 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
   /{municipalityId}/{namespace}/errands/{errandId}/measures:
     get:
       tags:
@@ -10420,6 +10762,233 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/errands/{errandId}/errand-notes:
+    get:
+      tags:
+      - Errand notes (SupportManagement)
+      summary: Find notes
+      description: "Fetches a page of the notes of the errand, newest first, narrowed\
+        \ to the values sent in"
+      operationId: findNotes
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: errandId
+        in: path
+        description: Errand id
+        required: true
+        schema:
+          type: string
+        example: b82bd8ac-1507-4d9a-958d-369261eecc15
+      - name: page
+        in: query
+        description: Page number
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+          description: Page number
+          examples:
+          - 1
+          minimum: 1
+      - name: limit
+        in: query
+        description: Result size per page
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 100
+          description: Result size per page
+          examples:
+          - 100
+          maximum: 1000
+          minimum: 1
+      - name: role
+        in: query
+        description: Role of the author
+        required: false
+        schema:
+          type: string
+          description: Role of the author
+          examples:
+          - FIRST_LINE_SUPPORT
+      - name: category
+        in: query
+        description: Category of the note
+        required: false
+        schema:
+          type: string
+          description: Category of the note
+          examples:
+          - PHONE_CALL
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FindNotesResponse"
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      tags:
+      - Errand notes (SupportManagement)
+      summary: Create note
+      description: "Creates a new note on the errand. The caller is named in the X-Sent-By\
+        \ header, which is required"
+      operationId: createNote
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: errandId
+        in: path
+        description: Errand id
+        required: true
+        schema:
+          type: string
+        example: b82bd8ac-1507-4d9a-958d-369261eecc15
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Note"
+        required: true
+      responses:
+        "201":
+          description: Successful operation
+          headers:
+            Location:
+              style: simple
+              schema:
+                type: string
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /{municipalityId}/{namespace}/errands/{errandId}/decisions:
     get:
       tags:
@@ -11445,8 +12014,8 @@ paths:
       summary: Send email to multiple recipients in context of an errand
       description: "Sends a separate email message to each recipient specified in\
         \ the request, and stores one communication per recipient on the errand. Recipients\
-        \ do not see each other. To send one email message to several recipients, use\
-        \ the email endpoint instead"
+        \ do not see each other. To send one email message to several recipients,\
+        \ use the email endpoint instead"
       operationId: sendBulkEmail
       parameters:
       - name: namespace
@@ -12248,12 +12817,16 @@ paths:
       tags:
       - Errand search
       summary: Rebuild the search index
-      description: "Rebuilds the search index of the namespace from the database and\
-        \ returns at once, the rebuild goes on in the background. Needed after an\
-        \ outage of the search cluster, and for errands created before search was\
-        \ introduced. A changed index mapping calls for the whole index instead, across\
-        \ every namespace, which POST /search/reindex drops and rebuilds. Only one\
-        \ rebuild runs at a time."
+      description: "Rebuilds the search index of the namespace from the database as\
+        \ a job and returns at once, the rebuild goes on in the background and is\
+        \ followed through the job, which the Location header points at. The errands\
+        \ of the namespace are written anew before what they did not overwrite is\
+        \ removed, so the namespace stays searchable while the rebuild is under way.\
+        \ Needed after an outage of the search cluster, and for errands created before\
+        \ search was introduced; every namespace is rebuilt this way nightly. A changed\
+        \ index mapping calls for the whole index instead, across every namespace,\
+        \ which POST /search/reindex drops and rebuilds. Only one rebuild runs at\
+        \ a time."
       operationId: reindexErrands
       parameters:
       - name: namespace
@@ -12305,6 +12878,15 @@ paths:
       responses:
         "202":
           description: Rebuild started
+          headers:
+            Location:
+              style: simple
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JobResponse"
         "400":
           description: Bad Request
           content:
@@ -12332,7 +12914,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
         "503":
-          description: Search not available
+          description: "Search not available, or no thread free to carry out the rebuild"
           content:
             application/problem+json:
               schema:
@@ -13424,6 +14006,7 @@ paths:
           - TYPE
           - ROLE
           - CONTACT_REASON
+          - RESOLUTION_CODE
         example: STATUS
       - name: X-Request-Group-Id
         in: header
@@ -14283,6 +14866,272 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/metadata/resolutioncodes/{id}:
+    get:
+      tags:
+      - Metadata for resolution codes
+      summary: Get resolution code
+      description: "Get resolution code matching namespace, municipality and id"
+      operationId: getResolutionCode
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Resolution code id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolutionCode"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      tags:
+      - Metadata for resolution codes
+      summary: Delete resolution code
+      description: "Delete resolution code matching namespace, municipality and id.\
+        \ A code used by errands can only be deprecated"
+      operationId: deleteResolutionCode
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Resolution code id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "204":
+          description: Successful operation
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      tags:
+      - Metadata for resolution codes
+      summary: Update resolution code
+      description: "Update resolution code matching namespace, municipality and id.\
+        \ The name cannot be changed"
+      operationId: updateResolutionCode
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Resolution code id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResolutionCode"
+        required: true
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResolutionCode"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /{municipalityId}/{namespace}/metadata/phases/{phaseId}:
     get:
       tags:
@@ -14535,6 +15384,270 @@ paths:
                 oneOf:
                 - $ref: "#/components/schemas/Problem"
                 - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/metadata/notecategories/{id}:
+    get:
+      tags:
+      - Metadata for note categories
+      summary: Get note category
+      description: "Get note category matching namespace, municipality and id"
+      operationId: getNoteCategory
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Note category id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoteCategory"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      tags:
+      - Metadata for note categories
+      summary: Delete note category
+      description: "Delete note category matching namespace, municipality and id"
+      operationId: deleteNoteCategory
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Note category id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "204":
+          description: Successful operation
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      tags:
+      - Metadata for note categories
+      summary: Update note category
+      description: "Update note category matching namespace, municipality and id"
+      operationId: updateNoteCategory
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: id
+        in: path
+        description: Note category id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NoteCategory"
+        required: true
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NoteCategory"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "404":
+          description: Not Found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
         "500":
           description: Internal Server error
           content:
@@ -17549,8 +18662,7 @@ paths:
       tags:
       - Errand notes
       summary: Read errand note
-      description: Fetches the errand note that matches the provided errand id and
-        note id
+      description: "Fetches the errand note that matches the provided errand id and note id. Deprecated, use /{municipalityId}/{namespace}/errands/{errandId}/errand-notes instead"
       operationId: readErrandNote
       parameters:
       - name: namespace
@@ -17640,12 +18752,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
     delete:
       tags:
       - Errand notes
       summary: Delete errand note
-      description: Deletes the errand note that matches the provided errand id and
-        note id
+      description: "Deletes the errand note that matches the provided errand id and note id. Deprecated, use /{municipalityId}/{namespace}/errands/{errandId}/errand-notes instead"
       operationId: deleteErrandNote
       parameters:
       - name: namespace
@@ -17731,12 +18843,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
     patch:
       tags:
       - Errand notes
       summary: Update errand note
-      description: Updates the errand note matching provided errand id and note id
-        with the supplied attributes
+      description: "Updates the errand note matching provided errand id and note id with the supplied attributes. Deprecated, use /{municipalityId}/{namespace}/errands/{errandId}/errand-notes instead"
       operationId: updateErrandNote
       parameters:
       - name: namespace
@@ -17832,6 +18944,7 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
   /{municipalityId}/{namespace}/errands/{errandId}/measures/{measureId}:
     get:
       tags:
@@ -18784,6 +19897,330 @@ paths:
                 $ref: "#/components/schemas/Problem"
         "409":
           description: Conflict - the section key is already used in the investigation
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/errands/{errandId}/errand-notes/{noteId}:
+    get:
+      tags:
+      - Errand notes (SupportManagement)
+      summary: Read note
+      description: Fetches the note matching the provided errand id and note id
+      operationId: readNote
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: errandId
+        in: path
+        description: Errand id
+        required: true
+        schema:
+          type: string
+        example: b82bd8ac-1507-4d9a-958d-369261eecc15
+      - name: noteId
+        in: path
+        description: Note id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          headers:
+            ETag:
+              style: simple
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      tags:
+      - Errand notes (SupportManagement)
+      summary: Delete note
+      description: "Deletes the note matching the provided errand id and note id.\
+        \ The caller is named in the X-Sent-By header, which is required"
+      operationId: deleteNote
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: errandId
+        in: path
+        description: Errand id
+        required: true
+        schema:
+          type: string
+        example: b82bd8ac-1507-4d9a-958d-369261eecc15
+      - name: noteId
+        in: path
+        description: Note id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: If-Match
+        in: header
+        description: Optional ETag of the note for optimistic locking - omit to skip
+          version check
+        required: false
+        schema:
+          type: string
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "204":
+          description: Successful operation
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "412":
+          description: Precondition Failed - If-Match version mismatch
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "400":
+          description: Bad request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      tags:
+      - Errand notes (SupportManagement)
+      summary: Update note
+      description: "Updates the note matching the provided errand id and note id.\
+        \ Fields left out keep their values. The caller is named in the X-Sent-By\
+        \ header, which is required"
+      operationId: updateNote
+      parameters:
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: errandId
+        in: path
+        description: Errand id
+        required: true
+        schema:
+          type: string
+        example: b82bd8ac-1507-4d9a-958d-369261eecc15
+      - name: noteId
+        in: path
+        description: Note id
+        required: true
+        schema:
+          type: string
+        example: 5f79a808-0ef3-4985-99b9-b12f23e202a7
+      - name: If-Match
+        in: header
+        description: Optional ETag of the note for optimistic locking - omit to skip
+          version check
+        required: false
+        schema:
+          type: string
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Note"
+        required: true
+      responses:
+        "200":
+          description: Successful operation
+          headers:
+            ETag:
+              style: simple
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "404":
+          description: Not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "412":
+          description: Precondition Failed - If-Match version mismatch
           content:
             application/problem+json:
               schema:
@@ -20465,6 +21902,115 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+  /{municipalityId}/{namespace}/jobs:
+    get:
+      tags:
+      - Jobs
+      summary: Get jobs
+      description: "Get the background jobs of the namespace, newest first, optionally\
+        \ narrowed to a status and a type. Jobs that have ended are kept for a period\
+        \ of time and then removed."
+      operationId: getJobs
+      parameters:
+      - name: municipalityId
+        in: path
+        description: Municipality id
+        required: true
+        schema:
+          type: string
+        example: 2281
+      - name: namespace
+        in: path
+        description: Namespace
+        required: true
+        schema:
+          type: string
+          pattern: "[\\w|\\-]+"
+        example: MY_NAMESPACE
+      - name: status
+        in: query
+        description: "Status of the jobs to get, every status when left out"
+        required: false
+        schema:
+          type: string
+          enum:
+          - PENDING
+          - RUNNING
+          - COMPLETED
+          - STOPPED
+          - FAILED
+      - name: type
+        in: query
+        description: "Type of the jobs to get, every type when left out"
+        required: false
+        schema:
+          type: string
+          enum:
+          - MOVE_LABEL
+          - MERGE_LABELS
+          - ERRAND_PURGE
+          - RESTRUCTURE_LABEL_TREE
+          - SEARCH_REINDEX
+      - name: X-Request-Group-Id
+        in: header
+        description: "Optional UUID that groups related events and notifications for\
+          \ this operation. If omitted, no grouping is applied."
+        required: false
+        schema:
+          type: string
+          format: uuid
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+      - name: X-Trigger-Process
+        in: header
+        description: "Set to 'false' by a process engine writing to an errand it is\
+          \ itself running, to keep the write from waking that process again. An omitted\
+          \ header, and any other value, wakes it. Disregarded for ad account identities,\
+          \ whose writes always wake the process."
+        required: false
+        schema:
+          type: string
+        example: "false"
+      - name: X-notify
+        in: header
+        description: "Set to false to keep the operation from notifying the subscribers\
+          \ of the errand, on any channel. A change to the errand itself then notifies\
+          \ no one directly either, while a change to a note still notifies the users\
+          \ it would notify directly. Any other value, or leaving the header out,\
+          \ notifies as usual."
+        required: false
+        schema:
+          type: boolean
+          default: true
+        example: false
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JobResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                - $ref: "#/components/schemas/Problem"
+                - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "403":
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "500":
+          description: Internal Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
   /{municipalityId}/{namespace}/jobs/{jobId}:
     get:
       tags:
@@ -20540,6 +22086,12 @@ paths:
                 oneOf:
                 - $ref: "#/components/schemas/Problem"
                 - $ref: "#/components/schemas/ConstraintViolationProblem"
+        "403":
+          description: Forbidden
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
         "404":
           description: Not Found
           content:
@@ -21255,8 +22807,7 @@ paths:
       tags:
       - Revisions
       summary: Read note revisions
-      description: Returns all existing revisions for the errand note that matches
-        the provided errand id and note id
+      description: "Returns all existing revisions for the errand note that matches the provided errand id and note id. Deprecated along with /{municipalityId}/{namespace}/errands/{errandId}/notes"
       operationId: getErrandNoteRevisions
       parameters:
       - name: namespace
@@ -21348,13 +22899,13 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
   /{municipalityId}/{namespace}/errands/{errandId}/notes/{noteId}/revisions/difference:
     get:
       tags:
       - Revisions
       summary: Compare differences between two revision versions of an errand note
-      description: Returns the differences between the source and target revision
-        for the provided errand id and note id
+      description: "Returns the differences between the source and target revision for the provided errand id and note id. Deprecated along with /{municipalityId}/{namespace}/errands/{errandId}/notes"
       operationId: getErrandNoteDiffByVersions
       parameters:
       - name: namespace
@@ -21464,6 +23015,7 @@ paths:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/Problem"
+      deprecated: true
   /{municipalityId}/{namespace}/errands/{errandId}/measures/{measureId}/json-parameters:
     get:
       tags:
@@ -22825,20 +24377,20 @@ paths:
         \ resolution, channel, priority, category, type, reporterUserId, assignedUserId,\
         \ assignedGroupId. Labels, parameters and JSON parameters cannot be grouped\
         \ by, since an errand may carry several of each and the buckets would add\
-        \ up to more than the count. The values come back in the casing the metadata\
-        \ of the namespace gives them, or, for priority, the casing of the enum; the\
-        \ identifiers and the uncatalogued strings come back lowercased as the index\
-        \ holds them. The count is the count of the search however it is divided up,\
-        \ so the same query may be sent to both endpoints, and the breakdown accounts\
-        \ for all of it: its buckets, withoutValue and withheld add up to the count.\
-        \ An errand carrying nothing in the column is counted by withoutValue, and\
-        \ one carrying something the user may not read by withheld, of which nothing\
-        \ further is said. A column dividing the search over more values than a breakdown\
-        \ answers with is refused with 400 rather than answered in part. The count\
-        \ is what the index answers, and unlike the search it is not held against\
-        \ the database afterwards, so while the index is behind it the number can\
-        \ be off by an errand or two. A rebuild puts the two back in step. Sorting\
-        \ and paging have no meaning here and are ignored."
+        \ up to more than the count. The values of status, category, type and resolution\
+        \ come back in the casing the metadata of the namespace gives them, and those\
+        \ of priority in the casing of the enum; the identifiers and channel come\
+        \ back lowercased as the index holds them. The count is the count of the search\
+        \ however it is divided up, so the same query may be sent to both endpoints,\
+        \ and the breakdown accounts for all of it: its buckets, withoutValue and\
+        \ withheld add up to the count. An errand carrying nothing in the column is\
+        \ counted by withoutValue, and one carrying something the user may not read\
+        \ by withheld, of which nothing further is said. A column dividing the search\
+        \ over more values than a breakdown answers with is refused with 400 rather\
+        \ than answered in part. The count is what the index answers, and unlike the\
+        \ search it is not held against the database afterwards, so while the index\
+        \ is behind it the number can be off by an errand or two. A rebuild puts the\
+        \ two back in step. Sorting and paging have no meaning here and are ignored."
       operationId: countErrands
       parameters:
       - name: namespace
@@ -23630,16 +25182,16 @@ components:
     Problem:
       type: object
       properties:
-        title:
-          type: string
-        detail:
-          type: string
         instance:
           type: string
           format: uri
         type:
           type: string
           format: uri
+        title:
+          type: string
+        detail:
+          type: string
         status:
           type: integer
           format: int32
@@ -23683,11 +25235,11 @@ components:
             $ref: "#/components/schemas/Violation"
         title:
           type: string
-        detail:
-          type: string
         instance:
           type: string
           format: uri
+        detail:
+          type: string
     Violation:
       type: object
       properties:
@@ -23786,9 +25338,9 @@ components:
         softDeletedRetentionInDays:
           type: integer
           format: int32
-          description: "Days a soft deleted errand in this namespace is kept before\
-            \ it is deleted for good. Leaving it out keeps soft deleted errands until\
-            \ they are restored or deleted."
+          description: Days a soft deleted errand in this namespace is kept before
+            it is deleted for good. Leaving it out keeps soft deleted errands until
+            they are restored or deleted.
           examples:
           - 90
           minimum: 1
@@ -24272,11 +25824,15 @@ components:
     JsonNode:
       type: object
       properties:
-        missingNode:
+        empty:
           type: boolean
-        number:
+        array:
           type: boolean
-        container:
+        "null":
+          type: boolean
+        object:
+          type: boolean
+        float:
           type: boolean
         nodeType:
           type: string
@@ -24290,13 +25846,17 @@ components:
           - OBJECT
           - POJO
           - STRING
+        integralNumber:
+          type: boolean
         string:
           type: boolean
-        integralNumber:
+        missingNode:
           type: boolean
         valueNode:
           type: boolean
         pojo:
+          type: boolean
+        floatingPointNumber:
           type: boolean
         short:
           type: boolean
@@ -24317,17 +25877,9 @@ components:
           type: boolean
         binary:
           type: boolean
-        floatingPointNumber:
+        container:
           type: boolean
-        empty:
-          type: boolean
-        array:
-          type: boolean
-        "null":
-          type: boolean
-        object:
-          type: boolean
-        float:
+        number:
           type: boolean
         embeddedValue:
           type: boolean
@@ -25308,6 +26860,66 @@ components:
           readOnly: true
       required:
       - name
+    ResolutionCode:
+      type: object
+      description: ResolutionCode model
+      properties:
+        id:
+          type: string
+          description: ResolutionCode ID
+          examples:
+          - 5f79a808-0ef3-4985-99b9-b12f23e202a7
+          readOnly: true
+        name:
+          type: string
+          description: "Name for the resolution code. Used as key, unique within the\
+            \ namespace, and cannot be changed once created"
+          examples:
+          - SOLVED
+        displayName:
+          type:
+          - string
+          - "null"
+          description: Display name for the resolution code
+          examples:
+          - Löst
+        description:
+          type:
+          - string
+          - "null"
+          description: Description of the resolution code
+          examples:
+          - The errand has been solved
+        sortOrder:
+          type:
+          - integer
+          - "null"
+          format: int32
+          description: Sort order for the resolution code
+          examples:
+          - 1
+        deprecated:
+          type: boolean
+          default: false
+          description: "Indicates if the resolution code is deprecated. A deprecated\
+            \ code is still accepted on errands, but should no longer be offered for\
+            \ selection"
+          examples:
+          - true
+        created:
+          type: string
+          format: date-time
+          description: Timestamp when the resolution code was created
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          description: Timestamp when the resolution code was last modified
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
     Phase:
       type: object
       description: Phase model
@@ -25417,6 +27029,59 @@ components:
           - true
       required:
       - targetPhaseId
+    NoteCategory:
+      type: object
+      description: NoteCategory model
+      properties:
+        id:
+          type: string
+          description: NoteCategory ID
+          examples:
+          - 5f79a808-0ef3-4985-99b9-b12f23e202a7
+          readOnly: true
+        name:
+          type: string
+          description: "Name for the note category. Used as key, unique within the\
+            \ namespace. Required when the category is created"
+          examples:
+          - PHONE_CALL
+          maxLength: 255
+        displayName:
+          type:
+          - string
+          - "null"
+          description: Display name for the note category
+          examples:
+          - Telefonsamtal
+          maxLength: 255
+        sortOrder:
+          type:
+          - integer
+          - "null"
+          format: int32
+          description: Sort order for the note category
+          examples:
+          - 1
+        deprecated:
+          type: boolean
+          default: false
+          description: Indicates if the note category is deprecated
+          examples:
+          - true
+        created:
+          type: string
+          format: date-time
+          description: Timestamp when the note category was created
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          description: Timestamp when the note category was last modified
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
     MeasureType:
       type: object
       description: MeasureType model
@@ -25563,6 +27228,7 @@ components:
           - MERGE_LABELS
           - ERRAND_PURGE
           - RESTRUCTURE_LABEL_TREE
+          - SEARCH_REINDEX
         status:
           type: string
           description: Job status
@@ -25583,10 +27249,14 @@ components:
         processed:
           type: integer
           format: int32
-          description: "Number of items the run has got through. On a FAILED label restructure, which is applied in one transaction, this is how far the run got before everything was rolled back, not how much was applied"
+          description: "Number of items the run has got through. On a FAILED label\
+            \ restructure, which is applied in one transaction, this is how far the\
+            \ run got before everything was rolled back, not how much was applied"
         message:
           type: string
-          description: "Outcome of the run: a summary when it has COMPLETED, and on FAILED what went wrong. For a label restructure, a FAILED message states that the run was rolled back and no changes were applied"
+          description: "Outcome of the run: a summary when it has COMPLETED, and on\
+            \ FAILED what went wrong. For a label restructure, a FAILED message states\
+            \ that the run was rolled back and no changes were applied"
         created:
           type: string
           format: date-time
@@ -26130,7 +27800,10 @@ components:
           - ACTIVE
         resolution:
           type: string
-          description: Resolution status for closed errands. Value can be set to anything
+          description: "Resolution status for closed errands. When the namespace config\
+            \ validates RESOLUTION_CODE, it must be one of the resolution codes registered\
+            \ for the namespace, case ignored and deprecated codes included, otherwise\
+            \ the value can be set to anything. An empty value clears it"
           examples:
           - FIXED
         description:
@@ -27327,6 +29000,23 @@ components:
           description: Municipality id the errand should be handed over to
           examples:
           - "2281"
+        sourceLabelRoot:
+          type: string
+          description: "Resource path of the label in the source namespace below which\
+            \ the labels of the errand are mapped. Labels of the errand outside it\
+            \ get no mapping. Left out, every label of the errand is mapped, and its\
+            \ resource path is compared both whole and without its top element"
+          examples:
+          - ACCESS
+        targetLabelRoot:
+          type: string
+          description: "Resource path of the label in the target namespace below which\
+            \ the source labels are matched. The paths below the two roots are compared,\
+            \ without the roots themselves. Left out, every label of the target namespace\
+            \ is matched, and its resource path is compared both whole and without\
+            \ its top element"
+          examples:
+          - SUPPORT/ACCESS
       required:
       - targetMunicipalityId
       - targetNamespace
@@ -27477,6 +29167,15 @@ components:
           description: Hierarchical resource path of the label
           examples:
           - /access/keycard
+        displayNameChain:
+          type: array
+          description: "Display names of the label and its ancestors, from the root\
+            \ to the label itself"
+          examples:
+          - - Behörighet
+            - Nyckelkort
+          items:
+            type: string
     LabelMapping:
       type: object
       description: Mapping suggestion for a single namespace-bound label
@@ -27503,11 +29202,20 @@ components:
           - uuid-b
         matchReason:
           $ref: "#/components/schemas/MatchReason"
-          description: "Reason the target was suggested, or null if there is no suggestion"
+          description: "Reason the target was suggested, or null if there was no candidate\
+            \ below the target label root. BEST_EFFORT comes without a suggestedTargetId"
+        matchCandidates:
+          type: array
+          description: "The nearest candidates by edit distance on the resource path\
+            \ below the label roots, at most five, the nearest first. Empty unless\
+            \ matchReason is BEST_EFFORT"
+          items:
+            $ref: "#/components/schemas/LabelCandidate"
     LabelMappingGroup:
       type: object
       description: "Label mapping section: the selectable target labels shared by\
-        \ every mapping, plus one mapping suggestion per source label"
+        \ every mapping, plus one mapping suggestion per leaf among the labels of\
+        \ the source errand below the source label root"
       properties:
         candidates:
           type: array
@@ -27517,8 +29225,10 @@ components:
             $ref: "#/components/schemas/LabelCandidate"
         mappings:
           type: array
-          description: "Mapping suggestions, one entry per source label. Always present,\
-            \ may be empty"
+          description: "Mapping suggestions, one entry per leaf among the labels of\
+            \ the source errand below the source label root. Its ancestors need no\
+            \ mapping of their own, since the target errand is given the ancestors\
+            \ of every label it is set with. Always present, may be empty"
           items:
             $ref: "#/components/schemas/LabelMapping"
       required:
@@ -27548,12 +29258,15 @@ components:
       type: string
       description: "Reason a target was auto-suggested for a namespace-bound field:\
         \ NAME_EXACT (exact match on technical name), DISPLAY_NAME_EXACT (case-insensitive\
-        \ exact match on display name), RESOURCE_PATH_MATCH (match on hierarchical\
-        \ resource path, labels only)"
+        \ exact match on display name), RESOURCE_PATH_MATCH (labels only: exact match\
+        \ on the resource path below the label roots), BEST_EFFORT (labels only: no\
+        \ exact match, nothing is suggested; the nearest candidates by edit distance\
+        \ on the resource path below the label roots, see matchCandidates)"
       enum:
       - NAME_EXACT
       - DISPLAY_NAME_EXACT
       - RESOURCE_PATH_MATCH
+      - BEST_EFFORT
     MetadataOption:
       type: object
       description: A selectable metadata option identified by its technical name and
@@ -27772,7 +29485,10 @@ components:
           example: SOLVED
         resolution:
           type: string
-          description: Resolution to set on the source errand
+          description: "Resolution to set on the source errand. When the namespace\
+            \ config of the source validates RESOLUTION_CODE, it must be one of the\
+            \ resolution codes registered for the source, case ignored and deprecated\
+            \ codes included"
           example: HANDED_OVER
         closingComment:
           type: string
@@ -27824,6 +29540,121 @@ components:
           description: Non-fatal warnings that occurred during handover
           items:
             type: string
+    Note:
+      type: object
+      description: Note model
+      properties:
+        id:
+          type: string
+          description: Note ID
+          examples:
+          - 5f79a808-0ef3-4985-99b9-b12f23e202a7
+          readOnly: true
+        role:
+          type: string
+          description: Role of the author. Required when the note is created
+          examples:
+          - FIRST_LINE_SUPPORT
+          maxLength: 255
+          minLength: 1
+        subject:
+          type: string
+          description: Subject of the note. Required when the note is created
+          examples:
+          - Samtal med sökanden
+          maxLength: 255
+          minLength: 1
+        body:
+          type: string
+          description: Text of the note. Required when the note is created
+          examples:
+          - Sökanden ringde och frågade efter beslutet.
+          minLength: 1
+        category:
+          type: string
+          description: "Category of the note, one of the note categories registered\
+            \ for the namespace. An empty value in an update removes it"
+          examples:
+          - PHONE_CALL
+          maxLength: 255
+        participants:
+          type: array
+          description: "Participants in what the note records, in the order given.\
+            \ Replaced as a whole when sent in an update, where an empty list removes\
+            \ them all"
+          items:
+            $ref: "#/components/schemas/NoteParticipant"
+          maxItems: 100
+        createdBy:
+          type: string
+          description: Identity of the caller who created the note
+          examples:
+          - jo12doe
+          readOnly: true
+        modifiedBy:
+          type: string
+          description: Identity of the caller who last modified the note
+          examples:
+          - jo12doe
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          description: Timestamp when the note was created
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          description: Timestamp when the note was last modified
+          examples:
+          - 2000-10-31T01:30:00.000+02:00
+          readOnly: true
+        version:
+          type: integer
+          format: int64
+          description: "Version of the note, carried as the ETag of the resource"
+          examples:
+          - 0
+          readOnly: true
+    NoteParticipant:
+      type: object
+      description: NoteParticipant model
+      properties:
+        name:
+          type: string
+          description: Name of the participant
+          examples:
+          - Kim Andersson
+          maxLength: 255
+          minLength: 1
+        organizationName:
+          type: string
+          description: Organization the participant represents
+          examples:
+          - Miljökontoret
+          maxLength: 255
+        externalIdType:
+          type: string
+          description: Type of the external id of the participant
+          examples:
+          - EMPLOYEE_ID
+          maxLength: 128
+        externalId:
+          type: string
+          description: External id of the participant
+          examples:
+          - kim01and
+          maxLength: 255
+        role:
+          type: string
+          description: Role of the participant
+          examples:
+          - Inspector
+          maxLength: 255
+      required:
+      - name
     Decision:
       type: object
       description: Decision model
@@ -28418,6 +30249,7 @@ components:
           - TYPE
           - ROLE
           - CONTACT_REASON
+          - RESOLUTION_CODE
           examples:
           - STATUS
           readOnly: true
@@ -28901,6 +30733,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StatementOutcome"
+        resolutionCodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResolutionCode"
+        noteCategories:
+          type: array
+          items:
+            $ref: "#/components/schemas/NoteCategory"
         contactReasons:
           type: array
           items:
@@ -29304,6 +31144,17 @@ components:
           type: boolean
         empty:
           type: boolean
+    FindNotesResponse:
+      type: object
+      description: FindNotesResponse model
+      properties:
+        notes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Note"
+        _meta:
+          $ref: "#/components/schemas/MetaData"
+      readOnly: true
     Communication:
       type: object
       properties:
