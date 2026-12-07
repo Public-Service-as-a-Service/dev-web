@@ -141,7 +141,7 @@
       "repo": "api-service-caremanagement",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-03T11:18:30Z",
+      "pushed_at": "2026-12-07T13:06:28Z",
       "default_branch": "main"
     },
     {
@@ -253,7 +253,7 @@
       "repo": "api-service-digital-mail-sender",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-02T10:33:06Z",
+      "pushed_at": "2026-12-07T07:56:03Z",
       "default_branch": "main"
     },
     {
@@ -461,7 +461,7 @@
       "repo": "api-service-messaging",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-23T21:16:26Z",
+      "pushed_at": "2026-12-07T09:43:21Z",
       "default_branch": "main"
     },
     {
@@ -541,7 +541,7 @@
       "repo": "api-service-party-overview",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-03T11:45:00Z",
+      "pushed_at": "2026-12-07T15:04:57Z",
       "default_branch": "main"
     },
     {
@@ -557,7 +557,7 @@
       "repo": "api-service-postportalservice",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-04T11:48:16Z",
+      "pushed_at": "2026-12-07T08:01:47Z",
       "default_branch": "main"
     },
     {
@@ -661,7 +661,7 @@
       "repo": "api-service-support-management",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-04T16:26:24Z",
+      "pushed_at": "2026-12-07T14:46:15Z",
       "default_branch": "main"
     },
     {
