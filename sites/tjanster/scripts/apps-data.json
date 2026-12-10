@@ -623,7 +623,7 @@
     "apis": [
       {
         "name": "SupportManagement",
-        "version": "18.4",
+        "version": "19.0",
         "usage": "Metadata för ärendehantering: kategorier, statusar, etiketter, roller och namnrymder. Med USE_SERVICE_ALIASES=true går anropen i stället till sprint-API:et support-management-alkt-sprint (version 17.2); standard är false."
       },
       {
@@ -659,7 +659,7 @@
       "API_BASE_URL mot kommunens API-gateway (test: api-test.sundsvall.se)"
     ],
     "anteckningar": [
-      "README anger äldre API-versioner (SupportManagement 12.4, Templating 2.0) än koden i api-config.ts (18.4 respektive 2.1) – koden är sanningskällan.",
+      "README anger äldre API-versioner (SupportManagement 12.4, Templating 2.0) än koden i api-config.ts (19.0 respektive 2.1) – koden är sanningskällan.",
       "Gränssnittet är resursdrivet: nya administrationsresurser definieras i en central konfigurationsfil.",
       "Svenska språkfiler finns för samtliga resurser (mallar, roller, statusar, funktionsflaggor m.m.)."
     ],
@@ -1083,7 +1083,7 @@
       {
         "name": "DataWarehouseReader",
         "version": "5.10",
-        "usage": "Fakturalista, fakturadetaljer och ägarkontroll för organisationens fakturor."
+        "usage": "Fakturalista, fakturadetaljer och ägarkontroll för organisationens fakturor samt kundens anläggningar (installerad bas), även anläggningar som delegerats via fullmakt."
       },
       {
         "name": "Customer",
@@ -1093,7 +1093,7 @@
       {
         "name": "Installedbase",
         "version": "3.2",
-        "usage": "Kundens anläggningar och installationer."
+        "usage": "Fullmakter för enskilda anläggningar: skapa, ändra och ta bort delegeringar samt kontrollera ägarskap."
       },
       {
         "name": "Agreement",
