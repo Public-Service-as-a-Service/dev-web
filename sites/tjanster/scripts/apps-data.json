@@ -710,11 +710,6 @@
         "name": "citizen",
         "version": "3.0",
         "usage": "Uppslag av personuppgifter utifrån personnummer."
-      },
-      {
-        "name": "simulatorserver",
-        "version": "2.0",
-        "usage": "Simulering/test av API-anrop under utveckling."
       }
     ],
     "integrationer": [
@@ -2556,13 +2551,8 @@
     "apis": [
       {
         "name": "SupportManagement",
-        "version": "12.4",
+        "version": "19.0",
         "usage": "Lagring och hantering av ärenden."
-      },
-      {
-        "name": "SupportManagement (sprint)",
-        "version": "17.0",
-        "usage": "Tillfällig utvecklingsversion av ärende-API:t som trafiken styrs om till under pågående sprint."
       },
       {
         "name": "Citizen",
@@ -2602,10 +2592,9 @@
       "Inställningar för automatisk utloggning vid inaktivitet"
     ],
     "anteckningar": [
-      "Koden innehåller en tillfällig omstyrning till en sprintversion av ärende-API:t, vilket visar på pågående aktiv utveckling.",
       "Behörighet styrs via SAML-grupper och attribut; användare utan rätt grupp nekas inloggning.",
       "Gränssnittet finns på både svenska och engelska.",
-      "Company finns inte i api-config.ts och anropas inte i backend – verifierat i koden; sprintversionen av SupportManagement är nu 17.0."
+      "Company finns inte i api-config.ts och anropas inte i backend – verifierat i koden."
     ],
     "slug": "rapportering-och-hantering-av-supportarenden"
   },
@@ -2784,7 +2773,7 @@
     "apis": [
       {
         "name": "SupportManagement",
-        "version": "18.4",
+        "version": "19.1",
         "usage": "Kärnan i den generiska ärendehanteringen – ärenden, kategorier, status, kommunikation och handläggning. Backend kan via SUPPORTMANAGEMENT_API_TARGET styras mot utvecklingssprintens API supportmanagement-sprint (16.0); standard är den stabila versionen."
       },
       {
