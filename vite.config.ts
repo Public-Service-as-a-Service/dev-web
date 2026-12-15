@@ -8,11 +8,11 @@ import { defineConfig } from 'vite';
 // behöver läggas till som fil.
 function sectionPages(section: string) {
   return Object.fromEntries(
-    readdirSync(resolve(__dirname, section))
+    readdirSync(resolve(import.meta.dirname, section))
       .filter((file) => file.endsWith('.html'))
       .map((file) => [
         `${section}/${file.replace(/\.html$/, '')}`,
-        resolve(__dirname, section, file),
+        resolve(import.meta.dirname, section, file),
       ]),
   );
 }
@@ -23,10 +23,10 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        index: resolve(__dirname, 'index.html'),
-        tillganglighet: resolve(__dirname, 'tillganglighet.html'),
+        index: resolve(import.meta.dirname, 'index.html'),
+        tillganglighet: resolve(import.meta.dirname, 'tillganglighet.html'),
         ...sectionPages('arkitektur'),
         ...sectionPages('tjanster'),
         ...sectionPages('api'),
