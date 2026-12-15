@@ -6,6 +6,7 @@ import {
   TeaserCard,
   footerLinks,
   sectionLinks,
+  SiteMain,
 } from '@sundsvall/chrome';
 
 const menu = [...sectionLinks(), { label: 'Vidare läsning', href: '#vidare-lasning' }];
@@ -69,7 +70,7 @@ export function StartPage() {
   return (
     <>
       <SiteHeader menu={menu} />
-      <main>
+      <SiteMain>
         <Hero
           kicker="Sundsvalls kommun"
           title="Målarkitektur, webbkatalog och API-katalog"
@@ -119,7 +120,7 @@ export function StartPage() {
             ))}
           </div>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks()} />
     </>
   );

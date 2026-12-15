@@ -107,6 +107,13 @@ Webbplatsen ska uppfylla **WCAG 2.2 AA** (DOS-lagen gäller kommunen), se
 - HTML-semantik: `<button>` för åtgärder, `<a>` för navigering – aldrig
   `<div onClick>`. Designsystemets komponenter ger fokusring och kontrast.
 - Alla bilder har `alt`; dekorativa element får `alt=""` eller `aria-hidden`.
+- Rendera huvudinnehållet i `SiteMain` (målet för länken "Hoppa till
+  innehållet") och lägg breda tabeller och diagram i `ScrollRegion`, så att de
+  går att rulla med tangentbord. Använd `ButtonLink` för knapplänkar – den låter
+  långa knapptexter radbrytas i smala fönster.
+- Resultatet av tillgänglighetsanalysen ligger i
+  `sites/tillganglighet/analys.ts`. Uppdatera det när en ändring påverkar
+  bedömningen.
 - Verifiera med tangentbordsnavigering och 200 % zoom.
 
 ## Arbetsflöde

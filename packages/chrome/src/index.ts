@@ -13,7 +13,10 @@ export {
   Hero,
   NoteBox,
   PageHero,
+  MAIN_ID,
   PageSection,
+  ScrollRegion,
+  SiteMain,
   TeaserCard,
   TwoColumns,
 } from './blocks';

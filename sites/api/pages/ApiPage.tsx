@@ -6,6 +6,7 @@ import {
   PageHero,
   PageSection,
   TwoColumns,
+  ScrollRegion,
 } from '@sundsvall/chrome';
 import { SubpageChrome } from '../components/SubpageChrome';
 import { type ApiData, STATUS_LABEL, agareNamn, repoUrl } from '../types';
@@ -227,8 +228,8 @@ export function ApiPage({ data }: { data: ApiPageData }) {
               Tjänsten anropar följande mikrotjänster. Versionerna är hämtade ur källkodens
               integrationsklienter.
             </p>
-            <div className="overflow-x-auto">
-              <Table background aria-label={`Mikrotjänster som ${api.namn} anropar`}>
+            <ScrollRegion label={`Mikrotjänster som ${api.namn} anropar`}>
+              <Table background scrollable={false} className="w-fit min-w-full" aria-label={`Mikrotjänster som ${api.namn} anropar`}>
                 <Table.Header>
                   <Table.HeaderColumn>Tjänst</Table.HeaderColumn>
                   <Table.HeaderColumn>Version</Table.HeaderColumn>
@@ -244,7 +245,7 @@ export function ApiPage({ data }: { data: ApiPageData }) {
                   ))}
                 </Table.Body>
               </Table>
-            </div>
+            </ScrollRegion>
           </>
         ) : (
           <p>

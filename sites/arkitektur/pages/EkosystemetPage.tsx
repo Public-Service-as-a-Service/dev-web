@@ -10,6 +10,7 @@ import {
   TwoColumns,
   footerLinks,
   sectionLinks,
+  SiteMain,
 } from '@sundsvall/chrome';
 
 const menu = [
@@ -24,7 +25,7 @@ export function EkosystemetPage() {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>
+      <SiteMain>
         <Hero
           back={{ label: 'Tillbaka till målarkitekturen', href: 'index.html' }}
           kicker="Sundsvalls kommun"
@@ -57,7 +58,7 @@ export function EkosystemetPage() {
           >
             Hela ekosystemet med alla anropsrelationer. Pilar visar anrop från anropande till
             anropad komponent; alla anrop går via den gemensamma API-plattformen.{' '}
-            <Link href="assets/diagrams/ekosystemet.svg" target="_blank" rel="noopener">
+            <Link href="assets/diagrams/ekosystemet.svg">
               Öppna bilden i full storlek
             </Link>
           </DiagramFigure>
@@ -180,7 +181,7 @@ export function EkosystemetPage() {
             </p>
           </div>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );

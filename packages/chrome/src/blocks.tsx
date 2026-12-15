@@ -1,16 +1,77 @@
 import { Breadcrumb, Button, Card, Label, Link } from '@sk-web-gui/react';
 import React from 'react';
 
+type ButtonLinkProps = {
+  as: 'a';
+  variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'ghost';
+  color?: 'vattjom' | 'gronsta' | 'bjornstigen' | 'juniskar' | 'primary';
+  children?: React.ReactNode;
+} & React.AnchorHTMLAttributes<HTMLAnchorElement>;
+
 // Button är polymorf (as="a") men den exporterade typen tappar ankar-attributen.
-export const ButtonLink = Button as unknown as React.FC<
-  {
-    as: 'a';
-    variant?: 'link' | 'primary' | 'secondary' | 'tertiary' | 'ghost';
-    color?: 'vattjom' | 'gronsta' | 'bjornstigen' | 'juniskar' | 'primary';
-    size?: 'sm' | 'md' | 'lg';
-    children?: React.ReactNode;
-  } & React.AnchorHTMLAttributes<HTMLAnchorElement>
->;
+const PolymorphicButton = Button as unknown as React.FC<ButtonLinkProps>;
+
+// Designsystemets knappar har fast höjd och radbryts aldrig. En lång knapptext
+// ("Ladda ner OpenAPI-specifikationen (YAML)") sticker då ut ur skärmen i
+// smala fönster (WCAG 1.4.10). Här får texten radbrytas och knappen växa på
+// höjden, men aldrig bli bredare än sin behållare.
+export function ButtonLink({ className, ...props }: ButtonLinkProps) {
+  return (
+    <PolymorphicButton
+      {...props}
+      className={`max-w-full h-auto max-h-none min-h-40 py-8 whitespace-normal text-center ${className ?? ''}`}
+    />
+  );
+}
+
+/**
+ * En yta som kan rullas i sidled, till exempel en bred tabell eller ett
+ * diagram. När innehållet är bredare än ytan blir den fokuserbar och får ett
+ * namn, så att den går att rulla med piltangenterna och hitta med skärmläsare
+ * (WCAG 2.1.1). Får innehållet plats är ytan en vanlig behållare.
+ */
+export function ScrollRegion({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [rullbar, setRullbar] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const kontrollera = () => setRullbar(el.scrollWidth > el.clientWidth + 1);
+    kontrollera();
+    const observer = new ResizeObserver(kontrollera);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={`overflow-x-auto ${className ?? ''}`}
+      {...(rullbar ? { role: 'region', 'aria-label': label, tabIndex: 0 } : {})}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Huvudinnehållet. Målet för länken "Hoppa till innehållet" i sidhuvudet. */
+export const MAIN_ID = 'innehall';
+
+export function SiteMain({ children }: { children: React.ReactNode }) {
+  return (
+    <main id={MAIN_ID} tabIndex={-1} className="focus:outline-none">
+      {children}
+    </main>
+  );
+}
 
 export function PageSection({
   id,
@@ -23,7 +84,11 @@ export function PageSection({
 }) {
   return (
     <section id={id} className={alt ? 'bg-background-200' : 'bg-background-content'}>
-      <div className="mx-auto w-full max-w-content px-16 py-40 md:px-24 md:py-48">{children}</div>
+      {/* break-words: långa obrutna strängar, som konfigurationsnamn, får
+          brytas i stället för att göra sidan bredare än skärmen (WCAG 1.4.10). */}
+      <div className="mx-auto w-full max-w-content px-16 py-40 md:px-24 md:py-48 break-words">
+        {children}
+      </div>
     </section>
   );
 }
@@ -81,13 +146,13 @@ export function TeaserCard({
   children: React.ReactNode;
 }) {
   const body = (
-    <Card.Body>
+    <Card.Body className="min-w-0">
       <div className="pt-8">
         <Label inverted color={tagColor}>
           {tag}
         </Label>
       </div>
-      <h3 className="font-header text-h4-sm md:text-h4-md xl:text-h4-lg text-dark-primary mt-12 mb-0">
+      <h3 className="font-header text-h4-sm md:text-h4-md xl:text-h4-lg text-dark-primary mt-12 mb-0 hyphens-auto break-words">
         {title}
       </h3>
       <p className="mt-8 mb-0 text-dark-primary">{children}</p>
@@ -96,11 +161,11 @@ export function TeaserCard({
   );
   const invert = color !== 'mono';
   return href ? (
-    <Card color={color} invert={invert} useHoverEffect href={href}>
+    <Card color={color} invert={invert} useHoverEffect href={href} className="min-w-0 overflow-hidden">
       {body}
     </Card>
   ) : (
-    <Card color={color} invert={invert}>
+    <Card color={color} invert={invert} className="min-w-0">
       {body}
     </Card>
   );
@@ -116,8 +181,8 @@ export function FactBox({
   links?: { label: string; href: string }[];
 }) {
   return (
-    <Card color="vattjom" invert aria-label={title} role="complementary">
-      <Card.Body>
+    <Card color="vattjom" invert aria-label={title} role="complementary" className="min-w-0 hyphens-auto break-words">
+      <Card.Body className="min-w-0">
         <h3 className="font-header text-h4-sm md:text-h4-md xl:text-h4-lg mt-8 mb-0">{title}</h3>
         <ul className="mt-12 mb-0 flex list-disc flex-col gap-8 pl-20">
           {items.map((item, index) => (
@@ -151,13 +216,16 @@ export function DiagramFigure({
 }) {
   return (
     <figure className="my-32 mx-0">
-      <div className="overflow-x-auto rounded-cards border-1 border-divider bg-background-content p-16 md:p-24">
+      <ScrollRegion
+        label={`Diagram: ${alt.split(':')[0]}`}
+        className="rounded-cards border-1 border-divider bg-background-content p-16 md:p-24"
+      >
         <img
           src={src}
           alt={alt}
           className={scrollable ? 'w-[2760px] max-w-none' : 'h-auto w-full'}
         />
-      </div>
+      </ScrollRegion>
       <figcaption className="mt-12 text-small text-dark-secondary">{children}</figcaption>
     </figure>
   );
@@ -171,7 +239,9 @@ export function TwoColumns({
   aside: React.ReactNode;
 }) {
   return (
-    <div className="grid items-start gap-32 lg:grid-cols-3">
+    // grid-cols-1 låter kolumnen krympa under sitt längsta ord, så att ett
+    // långt ord i faktarutan inte gör sidan bredare än skärmen (WCAG 1.4.10).
+    <div className="grid grid-cols-1 items-start gap-32 lg:grid-cols-3">
       <div className="lg:col-span-2">{children}</div>
       <div>{aside}</div>
     </div>
@@ -201,7 +271,8 @@ export function PageHero({
       <div className="mx-auto w-full max-w-content px-16 py-32 md:px-24 md:py-40">
         <Breadcrumb aria-label="Brödsmulor" className="mb-16">
           {crumbs.map((crumb) => (
-            <Breadcrumb.Item key={crumb.label} currentPage={!crumb.href}>
+            // Långa sidnamn får radbrytas i stället för att sticka ut.
+            <Breadcrumb.Item key={crumb.label} currentPage={!crumb.href} className="whitespace-normal">
               <Breadcrumb.Link href={crumb.href ?? '#'} currentPage={!crumb.href}>
                 {crumb.label}
               </Breadcrumb.Link>

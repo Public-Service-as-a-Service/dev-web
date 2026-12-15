@@ -3,6 +3,7 @@ import {
   ButtonLink,
   PageHero,
   PageSection,
+  ScrollRegion,
 } from '@sundsvall/chrome';
 import { useMemo, useState } from 'react';
 import { SubpageChrome } from '../components/SubpageChrome';
@@ -113,8 +114,8 @@ export function SbomPage({ data }: { data: SbomPageData }) {
       <PageSection id="licenser" alt>
         <h2 className="font-header">Licenser</h2>
         <p className="text-lead">Fördelning av deklarerade licenser bland komponenterna.</p>
-        <div className="mt-24 overflow-x-auto">
-          <Table background aria-label={`Licensfördelning för ${api.namn}`}>
+        <ScrollRegion label={`Licensfördelning för ${api.namn}`} className="mt-24">
+          <Table background scrollable={false} className="w-fit min-w-full" aria-label={`Licensfördelning för ${api.namn}`}>
             <Table.Header>
               <Table.HeaderColumn>Licens</Table.HeaderColumn>
               <Table.HeaderColumn>Antal komponenter</Table.HeaderColumn>
@@ -128,7 +129,7 @@ export function SbomPage({ data }: { data: SbomPageData }) {
               ))}
             </Table.Body>
           </Table>
-        </div>
+        </ScrollRegion>
       </PageSection>
 
       <PageSection id="komponenter">
@@ -149,8 +150,8 @@ export function SbomPage({ data }: { data: SbomPageData }) {
         <p aria-live="polite" className="text-small text-dark-secondary">
           {filter.trim() ? `${visade.length} av ${komponenter.length}` : ' '}
         </p>
-        <div className="overflow-x-auto">
-          <Table background dense aria-label={`Tredjepartskomponenter i ${api.namn}`}>
+        <ScrollRegion label={`Tredjepartskomponenter i ${api.namn}`}>
+          <Table background dense scrollable={false} className="w-fit min-w-full" aria-label={`Tredjepartskomponenter i ${api.namn}`}>
             <Table.Header>
               <Table.HeaderColumn>Komponent</Table.HeaderColumn>
               <Table.HeaderColumn>Version</Table.HeaderColumn>
@@ -166,7 +167,7 @@ export function SbomPage({ data }: { data: SbomPageData }) {
               ))}
             </Table.Body>
           </Table>
-        </div>
+        </ScrollRegion>
       </PageSection>
     </SubpageChrome>
   );

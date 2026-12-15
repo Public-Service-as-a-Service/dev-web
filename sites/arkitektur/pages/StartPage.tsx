@@ -11,6 +11,7 @@ import {
   TwoColumns,
   footerLinks,
   sectionLinks,
+  SiteMain,
 } from '@sundsvall/chrome';
 
 const menu = [
@@ -112,7 +113,7 @@ export function StartPage() {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>
+      <SiteMain>
         <Hero
           kicker="Sundsvalls kommun"
           title="Vår målarkitektur"
@@ -364,7 +365,7 @@ export function StartPage() {
             ))}
           </div>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );

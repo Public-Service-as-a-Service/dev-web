@@ -12,6 +12,7 @@ import {
   footerLinks,
   sectionLinks,
   useCatalogSearch,
+  SiteMain,
 } from '@sundsvall/chrome';
 import { searchConfig } from '../search-config';
 
@@ -29,7 +30,7 @@ export function IndexPage() {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>
+      <SiteMain>
         <Hero
           kicker="Sundsvalls kommun"
           title="En katalog över kommunens API:er"
@@ -121,7 +122,7 @@ export function IndexPage() {
             hand som de driftsätts.
           </NoteBox>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );
