@@ -11,6 +11,7 @@ index.html            startsidan            →  /
 arkitektur/*.html     målarkitekturen       →  /arkitektur/
 tjanster/*.html       webbkatalogen         →  /tjanster/
 api/*.html            API-katalogen         →  /api/
+tillganglighet.html   tillgänglighetsanalysen → /tillganglighet.html
 packages/chrome/      delad sidchrome (@sundsvall/chrome)
 sites/start/          startsidans React-kod
 sites/arkitektur/     sektionens React-kod, sidor och diagramgeneratorer
