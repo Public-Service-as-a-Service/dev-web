@@ -19,6 +19,13 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 3
 
+    ignore:
+      # Designsystemet (@sk-web-gui/core) är byggt för Tailwind 3. Ta bort
+      # regeln när en version av designsystemet som stöder Tailwind 4 släpps.
+      - dependency-name: "tailwindcss"
+        update-types:
+          - "version-update:semver-major"
+
     groups:
       production-dependencies:
         dependency-type: "production"
