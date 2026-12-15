@@ -12,6 +12,7 @@ import {
   footerLinks,
   sectionLinks,
   useCatalogSearch,
+  SiteMain,
 } from '@sundsvall/chrome';
 import { searchConfig } from '../search-config';
 
@@ -29,7 +30,7 @@ export function IndexPage() {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>
+      <SiteMain>
         <Hero
           kicker="Öppen källkod från Sundsvalls kommun"
           title="En katalog över kommunens öppna webbapplikationer"
@@ -113,7 +114,7 @@ export function IndexPage() {
             kommun på GitHub. Nya applikationer läggs till efter hand som de publiceras.
           </NoteBox>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );

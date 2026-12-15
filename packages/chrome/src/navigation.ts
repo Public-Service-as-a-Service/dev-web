@@ -43,6 +43,8 @@ export function sectionLinks(prefix = './', current?: Section): NavLink[] {
 export function footerLinks(prefix = './'): NavLink[] {
   return [
     ...sectionLinks(prefix),
+    // Tillgänglighetsanalysen ligger direkt under sektionerna i sidfoten.
+    { label: 'Tillgänglighet', href: `${prefix}tillganglighet.html` },
     {
       label: 'Sundsvalls kommun på GitHub',
       href: 'https://github.com/Sundsvallskommun',

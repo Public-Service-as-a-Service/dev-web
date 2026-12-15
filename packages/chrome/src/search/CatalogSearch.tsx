@@ -431,10 +431,10 @@ function Marked({ text, terms }: { text: string; terms: string[] }) {
 function ResultCard({ content, result }: { content: CardContent; result: SearchResult }) {
   const { hit, terms } = result;
   return (
-    <Card color="mono" useHoverEffect href={content.href}>
-      <Card.Body>
+    <Card color="mono" useHoverEffect href={content.href} className="min-w-0 overflow-hidden">
+      <Card.Body className="min-w-0">
         <div className="flex flex-wrap gap-8 pt-8">{content.labels}</div>
-        <h3 className="font-header text-h4-sm md:text-h4-md xl:text-h4-lg text-dark-primary mt-12 mb-0">
+        <h3 className="font-header text-h4-sm md:text-h4-md xl:text-h4-lg text-dark-primary mt-12 mb-0 hyphens-auto break-words">
           <Marked text={content.namn} terms={terms} />
         </h3>
         <p className="mt-8 mb-0">

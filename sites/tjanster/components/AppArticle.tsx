@@ -5,6 +5,7 @@ import {
   PageHero,
   PageSection,
   TwoColumns,
+  ScrollRegion,
 } from '@sundsvall/chrome';
 import React from 'react';
 import { SubpageChrome } from './SubpageChrome';
@@ -126,8 +127,8 @@ export function AppArticle(props: AppArticleProps) {
               Applikationen konsumerar följande API:er via kommunens API-plattform. Versionerna
               är hämtade ur källkodens API-konfiguration.
             </p>
-            <div className="overflow-x-auto">
-              <Table background aria-label={`API-beroenden för ${props.titel}`}>
+            <ScrollRegion label={`API-beroenden för ${props.titel}`}>
+              <Table background scrollable={false} className="w-fit min-w-full" aria-label={`API-beroenden för ${props.titel}`}>
                 <Table.Header>
                   <Table.HeaderColumn>API</Table.HeaderColumn>
                   <Table.HeaderColumn>Version</Table.HeaderColumn>
@@ -143,7 +144,7 @@ export function AppArticle(props: AppArticleProps) {
                   ))}
                 </Table.Body>
               </Table>
-            </div>
+            </ScrollRegion>
           </>
         ) : (
           <p>Inga prenumerationer på kommunens API-plattform hittades i källkodens konfiguration.</p>

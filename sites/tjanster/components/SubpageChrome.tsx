@@ -1,4 +1,4 @@
-import { SiteFooter, SiteHeader, footerLinks, sectionLinks } from '@sundsvall/chrome';
+import { SiteFooter, SiteHeader, SiteMain, footerLinks, sectionLinks } from '@sundsvall/chrome';
 import React from 'react';
 
 const menu = [
@@ -12,7 +12,7 @@ export function SubpageChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>{children}</main>
+      <SiteMain>{children}</SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );

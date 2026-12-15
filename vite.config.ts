@@ -26,6 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, 'index.html'),
+        tillganglighet: resolve(__dirname, 'tillganglighet.html'),
         ...sectionPages('arkitektur'),
         ...sectionPages('tjanster'),
         ...sectionPages('api'),

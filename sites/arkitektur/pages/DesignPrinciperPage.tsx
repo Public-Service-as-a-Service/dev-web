@@ -11,6 +11,7 @@ import {
   TwoColumns,
   footerLinks,
   sectionLinks,
+  SiteMain,
 } from '@sundsvall/chrome';
 
 const menu = [
@@ -132,7 +133,7 @@ export function DesignPrinciperPage() {
   return (
     <>
       <SiteHeader menu={menu} prefix="../" />
-      <main>
+      <SiteMain>
         <Hero
           back={{ label: 'Tillbaka till målarkitekturen', href: 'index.html' }}
           kicker="Sundsvalls kommun"
@@ -257,7 +258,7 @@ export function DesignPrinciperPage() {
           >
             Arkitekturens blueprint med designprinciperna utsatta per lager. Pilar visar anrop;
             texten i varje lager ger exempel ur kommunens egna komponenter.{' '}
-            <Link href="assets/diagrams/design-principer.svg" target="_blank" rel="noopener">
+            <Link href="assets/diagrams/design-principer.svg">
               Öppna bilden i full storlek
             </Link>
           </DiagramFigure>
@@ -389,7 +390,7 @@ export function DesignPrinciperPage() {
             av avhandlingens material.
           </p>
         </PageSection>
-      </main>
+      </SiteMain>
       <SiteFooter links={footerLinks('../')} />
     </>
   );
