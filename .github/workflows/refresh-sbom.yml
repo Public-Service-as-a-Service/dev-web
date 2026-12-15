@@ -269,7 +269,7 @@ jobs:
           fetch-depth: 1
 
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           # 24 covers the repositories that pin an engine range; the engine checks
           # are relaxed below anyway, since this job only reads package metadata.
