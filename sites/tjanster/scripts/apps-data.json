@@ -593,7 +593,7 @@
     "status": "aktiv",
     "ingress": "Ett administrationsgränssnitt där behöriga administratörer konfigurerar kommunens ärendehanteringssystem med kategorier, statusar, roller, mallar och regler.",
     "beskrivning": [
-      "Tjänsten är en administrationspanel för kommunens ärendehanteringssystem. Här hanterar administratörer den metadata som styr hur ärenden registreras och handläggs: kategorier, statusar, etiketter, kontaktorsaker, roller och namnrymder per verksamhetsområde.",
+      "Tjänsten är en administrationspanel för kommunens ärendehanteringssystem. Här hanterar administratörer den metadata som styr hur ärenden registreras och handläggs: kategorier, statusar, etiketter, kontaktorsaker, anteckningskategorier, roller och namnrymder per verksamhetsområde.",
       "En central del är mallhanteringen, där dokumentmallar för exempelvis beslut kan sökas, förhandsgranskas, testas och godkännas för produktion. Panelen kan även jämföra mallar mellan test- och produktionsmiljö och visa var de skiljer sig, saknas eller är synkade, vilket ger trygg kvalitetssäkring före driftsättning.",
       "Dessutom finns stöd för att administrera JSON-scheman för formulär, funktionsflaggor, användare och e-postintegration. Åtkomsten begränsas till en särskild administratörsgrupp."
     ],
@@ -601,7 +601,7 @@
     "funktioner": [
       {
         "titel": "Ärendemetadata",
-        "text": "Hantera kategorier, statusar, etiketter, kontaktorsaker och roller som styr ärendeflödet."
+        "text": "Hantera kategorier, statusar, etiketter, kontaktorsaker, anteckningskategorier och roller som styr ärendeflödet."
       },
       {
         "titel": "Mallhantering",
@@ -623,7 +623,7 @@
     "apis": [
       {
         "name": "SupportManagement",
-        "version": "19.0",
+        "version": "19.1",
         "usage": "Metadata för ärendehantering: kategorier, statusar, etiketter, roller och namnrymder. Med USE_SERVICE_ALIASES=true går anropen i stället till sprint-API:et support-management-alkt-sprint (version 17.2); standard är false."
       },
       {
@@ -659,7 +659,7 @@
       "API_BASE_URL mot kommunens API-gateway (test: api-test.sundsvall.se)"
     ],
     "anteckningar": [
-      "README anger äldre API-versioner (SupportManagement 12.4, Templating 2.0) än koden i api-config.ts (19.0 respektive 2.1) – koden är sanningskällan.",
+      "README anger äldre API-versioner (SupportManagement 12.4, Templating 2.0) än koden i api-config.ts (19.1 respektive 2.1) – koden är sanningskällan.",
       "Gränssnittet är resursdrivet: nya administrationsresurser definieras i en central konfigurationsfil.",
       "Svenska språkfiler finns för samtliga resurser (mallar, roller, statusar, funktionsflaggor m.m.)."
     ],
