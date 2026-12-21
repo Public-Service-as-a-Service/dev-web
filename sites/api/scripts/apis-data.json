@@ -2658,6 +2658,7 @@
       "API:et består av en enda GET-endpoint (/{municipalityId}/financial-aid) med personnummer och datumintervall som parametrar – verifierat i FinancialAidResource.",
       "Perioden kontrolleras och anpassas per myndighet: ett toDate efter dagens datum eller ett fromDate mer än 24 månader bakåt ger 400. Arbetsförmedlingen tillfrågas om de sista tolv månaderna av perioden och CSN från tidigast två månader bakåt (annars inte alls), medan övriga myndigheter får hela perioden – verifierat i SSBTEKIntegration och källrepots ADR 0008.",
       "Svaret har ett statusobjekt per myndighet (DATA, NO_DATA, ERROR eller NOT_ASKED) med period och felkod. Myndighetens felmeddelande lämnas aldrig vidare, eftersom det kan innehålla personuppgifter. Ett felsvar eller en otillgänglig SSBTEK ger 502, och efter upprepade fel pausas anropen av en circuit breaker (503) – verifierat i FinancialAidResource, AgencyStatus och SSBTEKClient.",
+      "Arbetsförmedlingens och Migrationsverkets felsvar för en person de inte har några uppgifter om redovisas som NO_DATA i stället för ERROR. Tills vidare gäller samma sak Försäkringskassans fel när aktörsinformation inte kan hämtas – en tillfällig lösning medan Försäkringskassan felsöker, och svaret visar då inte att FK:s uppgifter saknas – verifierat i SSBTEKIntegration och källrepots ADR 0010 och 0011.",
       "Tjänsten lagrar ingenting; den saknar databas och beroenden till andra kommun-API:er."
     ]
   },
@@ -3408,7 +3409,7 @@
       "Alla personkopplade anrop översätter partyId till personnummer via Party; i EC- och FC-resurserna exponeras personnumret aldrig i svaren – verifierat i FamilyCareService och mapparna. ProfessionalWeb-resurserna skickar däremot Lifecares JSON oförändrad i båda riktningarna, personnummer inräknade – verifierat i ProfessionalWebService.",
       "EC saknar datumfilter på beslutsdatum, så EC-beslut hämtas ofiltrerat och filtreras i tjänsten på giltighetsöverlapp mot den efterfrågade perioden; FC kräver ett datumfönster, och en gräns som lämnas öppen läser allt på den sidan (1900-01-01 respektive 2100-12-31) – verifierat i DateWindow.",
       "Saknar ett EC-beslut handläggarens namn slås det upp i Employee; ett misslyckat uppslag utelämnar bara namnet och fäller aldrig beslutsläsningen – verifierat i EmployeeIntegration.",
-      "ProfessionalWeb nås med en session som tjänsten loggar in med integrationskontot (SAML via MobilityGuard) och håller vid liv med ett schemalagt anrop; vid uppdateringar måste id:t i anropets innehåll stämma med id:t i vägen – verifierat i ProfessionalWebSignIn, ProfessionalWebKeepAlive och ProfessionalWebService.",
+      "ProfessionalWeb nås med en session som tjänsten loggar in med integrationskontot (SAML via MobilityGuard, eller på Lifecares egen inloggningssida när idp-method är TSS) och håller vid liv med ett schemalagt anrop; vid uppdateringar måste id:t i anropets innehåll stämma med id:t i vägen – verifierat i ProfessionalWebSignIn, ProfessionalWebKeepAlive och ProfessionalWebService.",
       "Genomsläppningen professional-web/exchange för CareManagement är borttagen och svarar 404 – verifierat i specifikationen och ProfessionalWebResource.",
       "Trafiken under professional-web loggas inte, eftersom den bär personnummer och fritext – undantaget i logbook-inställningen i application.yml.",
       "Autentiseringen mot Lifecare EC och FC sker med domän och API-nyckel som frågeparametrar, inte OAuth2 – verifierat i ElderlyCareConfiguration och FamilyCareConfiguration.",
@@ -4329,7 +4330,7 @@
     "teknik": {
       "sprak": "Java 25",
       "ramverk": "Spring Boot via kommunens gemensamma tjänsteplattform dept44 (8.2.0), byggd med Maven",
-      "ovrigt": "Resilience4j (circuit breakers mot Citizen och LegalEntity); ingen egen databas – tjänsten är tillståndslös"
+      "ovrigt": "Resilience4j via AspectJ (circuit breakers mot Citizen och LegalEntity); ingen egen databas – tjänsten är tillståndslös"
     },
     "konfiguration": [
       "application.yml med URL och OAuth2-klientuppgifter för Citizen och LegalEntity",
@@ -4342,7 +4343,8 @@
       "Batchuppslag av organisationsnummer körs parallellt i en fast trådpool om tio trådar mot LegalEntity, medan personnummer översätts med Citizens batch-API.",
       "Person- och organisationsnummer formatvalideras med dept44:s validatorer innan uppslag görs.",
       "Tjänsten saknar egen databas och lagrar inga identiteter själv – den är enbart ett översättningsskikt över Citizen och LegalEntity.",
-      "Klienten mot LegalEntity är handskriven i koden utan incheckad OpenAPI-specifikation, till skillnad från Citizen-klienten som genereras ur citizen.yml (3.0)."
+      "Klienten mot LegalEntity är handskriven i koden utan incheckad OpenAPI-specifikation, till skillnad från Citizen-klienten som genereras ur citizen.yml (3.0).",
+      "Circuit breakers mot Citizen och LegalEntity är verksamma först sedan AspectJ lades till i december 2026. Serverfel (5xx) öppnar dem, men 404 gör det inte – verifierat i pom.xml och CircuitBreakerIT."
     ]
   },
   {
@@ -5336,7 +5338,7 @@
       },
       {
         "titel": "Massutskick och bakgrundsjobb",
-        "text": "Ett e-postmeddelande kan skickas till många mottagare i ett ärendes kontext, och ärenden som inte rörts sedan ett angivet datum rensas ut i ett asynkront jobb vars förlopp kan följas och stoppas. Namnrymdens bakgrundsjobb kan listas, filtrerade på status och typ."
+        "text": "Ett e-postmeddelande kan skickas till många mottagare i ett ärendes kontext, och ärenden som inte rörts på den tid namnrymden anger rensas bort för gott av ett nattligt jobb. Namnrymdens bakgrundsjobb kan listas, filtrerade på status och typ."
       },
       {
         "titel": "Validering och fältbehörighet",
@@ -5447,7 +5449,7 @@
     "konfiguration": [
       "application.yml med base-url och OAuth2-klientuppgifter (client-id/client-secret) för samtliga tolv beroende mikrotjänster",
       "MariaDB-anslutning; databasschemat versionshanteras med Flyway",
-      "Cron-uttryck och Shedlock-låstider för de schemalagda jobben (e-post, webbmeddelanden, konversationer, åtgärder, notifieringar, suspensioner, bilage-hashar, rensning av mjukt borttagna ärenden med flera)",
+      "Cron-uttryck och Shedlock-låstider för de schemalagda jobben (e-post, webbmeddelanden, konversationer, åtgärder, notifieringar, suspensioner, bilage-hashar, rensning av mjukt borttagna ärenden, nattlig utrensning av ärenden efter lagringstid med flera)",
       "E-post- och message-exchange-integrationen konfigureras per namnrymd via API:ets konfigurationsendpoints",
       "ROLE_BASED_MAPPING och RESOURCE_ACCESS_CONTROL är nya namnrymdskonfigurerade egenskaper som slår på rollbaserad fältmappning respektive resursåtkomstkontroll, båda av som standard",
       "Anrop görs per kommun och namnrymd – municipalityId och namespace ingår i alla API-vägar",
@@ -5469,7 +5471,8 @@
       "Från v18.2–18.5 kan ett ärende tas bort mjukt (POST …/errands/{errandId}/soft-delete) och återställas (…/restore). Ett mjukt borttaget ärende döljs i alla läsningar utom en listning vars filter anger deleted, kan inte tas bort medan en process körs på det, och rensas av ett nattligt jobb (03:00) efter softDeletedRetentionInDays i namnrymdskonfigurationen – en namnrymd utan inställning behåller dem. E-post i ett ärende kan nu ha flera mottagare och kopiemottagare (recipients, cc; recipient är föråldrat). De fristående anropen för att flytta och slå ihop etiketter är borttagna: all omstrukturering av etikettträdet går via …/metadata/labels/restructure, som körs som ett jobb i en enda transaktion – verifierat i ErrandSoftDeleteResource, EmailRequest och LabelRestructureRunner.",
       "Från v18.6–18.7 finns avslutskoder (resolution codes) som metadata per namnrymd (skapa, lista, hämta, ändra och ta bort under metadata/resolutioncodes). När namnrymden slår på valideringen RESOLUTION_CODE måste ett ärendes avslutsstatus, och den som en överlämning stänger källärendet med, vara en registrerad kod; en föråldrad kod godtas fortfarande. Omindexeringen av en namnrymd körs nu som ett bakgrundsjobb (SEARCH_REINDEX) som följs via jobbresursen, och det nattliga jobbet bygger om namnrymderna en i taget. Bakgrundsjobben kan listas med GET …/jobs – verifierat i MetadataResolutionCodeResource, ValidResolutionConstraintValidator och ErrandReindexService.",
       "Från v19.0 (major) lagras ärendeanteckningar i SupportManagement under …/errands/{errandId}/errand-notes, med kategorier som metadata per namnrymd (metadata/notecategories) och deltagare per anteckning (migrationerna V1_82 och V1_83). En ändring kan villkoras med If-Match mot anteckningens version, en kategori måste vara registrerad i namnrymden, och anteckningarna tas bort tillsammans med ärendet. Den äldre resursen …/errands/{errandId}/notes, som går via Notes, är markerad som föråldrad – verifierat i NotesResource, NoteService, NoteValidator och ErrandNotesResource.",
-      "Från v19.1 kan ärendets bilagor kopplas till en anteckning (laddas upp och kopplas, kopplas, eller kopplas loss under …/errand-notes/{noteId}/attachments), och en antecknings revisioner och skillnaden mellan två av dem kan hämtas. En bilaga som en anteckning är kopplad till kan inte tas bort från ärendet (409) förrän den kopplats loss. Anteckningarna indexeras dessutom i ärendesökningen (notes.subject, notes.body, notes.category med flera) – verifierat i NoteValidator, ErrandSearchResource och migrationen V1_84."
+      "Från v19.1 kan ärendets bilagor kopplas till en anteckning (laddas upp och kopplas, kopplas, eller kopplas loss under …/errand-notes/{noteId}/attachments), och en antecknings revisioner och skillnaden mellan två av dem kan hämtas. En bilaga som en anteckning är kopplad till kan inte tas bort från ärendet (409) förrän den kopplats loss. Anteckningarna indexeras dessutom i ärendesökningen (notes.subject, notes.body, notes.category med flera) – verifierat i NoteValidator, ErrandSearchResource och migrationen V1_84.",
+      "Sedan december 2026 (fortfarande v19.1) är anropet som startade en utrensning av ärenden (POST …/errands/purge) borttaget. I stället rensar ett nattligt jobb (04:00) bort ärenden som inte rörts på det antal dagar som errandRetentionInDays i namnrymdskonfigurationen anger – lägst två år och högst tio år. En namnrymd utan inställning behåller sina ärenden. Varje namnrymd rensas som ett eget jobb, en natts körning har en tidsbudget på tre timmar, och det som återstår tas nästa natt – verifierat i ErrandPurgeScheduler, ErrandPurgeRunner och ErrandPurgeProperties."
     ]
   },
   {
