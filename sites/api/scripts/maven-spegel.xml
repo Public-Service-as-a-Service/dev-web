@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Maven-inställningar som hämtar från Googles spegel av Maven Central.
+  Används av .github/workflows/refresh-sbom.yml när Maven Central svarar 429.
+
+  id måste vara "central": Maven noterar i ~/.m2 vilket repo-id varje fil kom
+  från och hämtar om filen när id:t skiljer sig. Med samma id återanvänds det
+  som redan hann laddas ner från Maven Central.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+  <mirrors>
+    <mirror>
+      <id>central</id>
+      <name>Googles spegel av Maven Central</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>
