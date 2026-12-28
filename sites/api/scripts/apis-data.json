@@ -3010,7 +3010,7 @@
       },
       {
         "titel": "Timvis synkronisering från Raindance",
-        "text": "Ett schemalagt Spring Batch-jobb läser fakturauppgifter direkt ur Raindances databas och uppdaterar cachen varje timme."
+        "text": "Ett schemalagt Spring Batch-jobb läser fakturauppgifter direkt ur Raindances databas, från både den äldre och den nya kundreskontran, och uppdaterar cachen varje timme."
       },
       {
         "titel": "Faktura-PDF:er",
@@ -3037,7 +3037,7 @@
       }
     ],
     "integrationer": [
-      "Raindance (ekonomisystem, skrivskyddad databasanslutning via SQL Server samt PDF-filer via Samba-filshare)"
+      "Raindance (ekonomisystem, skrivskyddad databasanslutning via SQL Server mot både den äldre kundreskontran RK och den nya R2 samt PDF-filer via Samba-filshare)"
     ],
     "databas": "MariaDB med Flyway-migrationer för fakturacache och PDF-lagring; separat skrivskyddad SQL Server-anslutning mot Raindance",
     "teknik": {
@@ -3054,6 +3054,7 @@
     ],
     "anteckningar": [
       "Tjänsten läser Raindances databas direkt via en skrivskyddad SQL Server-datakälla i stället för att gå via något API – verifierat i RaindanceDataSourceConfig.",
+      "Fakturor läses parallellt ur Raindances äldre kundreskontra (RK) och den nya (R2). En faktura som finns i båda hämtas från R2, och R2:s statuskoder översätts till samma betalstatusar som för RK – verifierat i SQL-frågan raindance-prod.esscueell.",
       "OCR-nummer för betalningspåminnelser genereras i koden med Luhn-kontrollsiffra utifrån Raindance-fälten – verifierat i util/OCR.java.",
       "Egna hälsoindikatorer exponerar status för synkroniserings-, backup- och återställningsjobben via actuator.",
       "Base64-innehåll i PDF-anrop maskeras i anropsloggarna via Logbook-filter."
