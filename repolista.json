@@ -45,7 +45,7 @@
       "repo": "api-service-ai-data-collector",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-11-30T07:40:03Z",
+      "pushed_at": "2026-12-28T07:42:06Z",
       "default_branch": "main"
     },
     {
@@ -141,7 +141,7 @@
       "repo": "api-service-caremanagement",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-15T00:42:50Z",
+      "pushed_at": "2026-12-28T12:31:09Z",
       "default_branch": "main"
     },
     {
@@ -421,7 +421,7 @@
       "repo": "api-service-lifecare-integrator",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-16T12:44:24Z",
+      "pushed_at": "2026-12-28T08:02:59Z",
       "default_branch": "main"
     },
     {
@@ -621,7 +621,7 @@
       "repo": "api-service-self-service-ai",
       "finns": true,
       "archived": false,
-      "pushed_at": "2026-12-23T12:15:05Z",
+      "pushed_at": "2026-12-28T07:41:57Z",
       "default_branch": "main"
     },
     {
